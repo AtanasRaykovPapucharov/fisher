@@ -1,0 +1,93 @@
+// ---------- Design tokens ----------
+:root {
+  --ink: #0b2a3a;
+  --teal: #1f6f78;
+  --lake: #6fb7b0;
+  --sun: #f29e4c;
+  --coral: #e4572e;
+  --gold: #e9b44c;
+  --reed: #4f7a3a;
+  --paper: #fbf6ea;
+  --paper-2: #f3ead6;
+  --radius-lg: 18px;
+  --font-ui: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-story: 'Lora', Georgia, 'Times New Roman', serif;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(1200px 500px at 50% -200px, rgba(111, 183, 176, .18), transparent 70%),
+    radial-gradient(circle at 1px 1px, rgba(11, 42, 58, .035) 1px, transparent 0);
+  background-size: auto, 22px 22px;
+  color: #1d2b30;
+  font-family: var(--font-ui);
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection { background: rgba(242, 158, 76, .35); }
+
+// ---------- Layout helpers ----------
+.page-narrow { max-width: 760px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+.page-wide { max-width: 1180px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+.page-head { padding-top: 24px; padding-bottom: 8px; }
+.page-kicker { font: 800 11px var(--font-ui); text-transform: uppercase; letter-spacing: .12em; color: var(--teal); }
+.page-title { font: 800 clamp(28px, 6vw, 42px)/1.08 var(--font-ui); color: var(--ink); margin: 6px 0 8px; letter-spacing: -.01em; }
+.page-intro { font: 17px/1.6 var(--font-story); color: #3a4a50; margin: 0 0 12px; max-width: 640px; }
+
+// ---------- Story typography ----------
+.story-text p {
+  font: 400 18px/1.75 var(--font-story);
+  color: #1d2b30;
+  margin: 0 0 1em;
+  hyphens: auto;
+}
+@media (max-width: 599px) { .story-text p { font-size: 17px; line-height: 1.7; } }
+.story-text p.dropcap::first-letter {
+  float: left; font: 600 3.4em/.82 var(--font-story); color: var(--teal);
+  padding: .08em .1em 0 0;
+}
+
+// ---------- Game panels (dark "table") ----------
+.game-panel {
+  background: linear-gradient(160deg, #123848 0%, #0b2a3a 60%, #08202d 100%);
+  color: #eef6f4;
+  border-radius: 22px;
+  padding: 16px;
+  box-shadow: 0 14px 34px rgba(11, 42, 58, .28), inset 0 1px 0 rgba(255, 255, 255, .06);
+  position: relative;
+  overflow: hidden;
+  &::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+    background: radial-gradient(500px 160px at 100% 0, rgba(233, 180, 76, .14), transparent 70%);
+  }
+  > * { position: relative; }
+}
+.gp-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; color: var(--gold); h3 { margin: 0; font: 800 18px var(--font-ui); color: #fff; } }
+.gp-question { font: italic 16px/1.5 var(--font-story); color: #d8ebe7; margin: 0 0 6px; }
+.gp-rule { font: 600 13px var(--font-ui); opacity: .75; margin: 6px 0 0; }
+.gp-actions { margin-top: 14px; scroll-margin-bottom: 96px; }
+
+.btn-strong { font-weight: 800 !important; letter-spacing: .01em; min-height: 52px; }
+
+// ---------- Transitions ----------
+.fade-enter-active, .fade-leave-active { transition: opacity .18s ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+
+.page-turn-enter-active { transition: opacity .35s ease, transform .35s ease; }
+.page-turn-leave-active { transition: opacity .15s ease; }
+.page-turn-enter-from { opacity: 0; transform: translateY(14px); }
+.page-turn-leave-to { opacity: 0; }
+
+.pop-enter-active { transition: transform .35s cubic-bezier(.2, 1.4, .4, 1), opacity .25s; }
+.pop-enter-from { transform: scale(.85); opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+// ---------- Quasar tweaks ----------
+.q-notification { font-family: var(--font-ui); font-weight: 700; border-radius: 14px !important; }
+.q-btn { text-transform: none; }
+.q-dialog__backdrop { backdrop-filter: blur(3px); }

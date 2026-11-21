@@ -1,0 +1,13 @@
+// Self-hosted fonts with Cyrillic support (no external requests, works offline)
+import '@fontsource/nunito/cyrillic-400.css'
+import '@fontsource/nunito/cyrillic-700.css'
+import '@fontsource/nunito/cyrillic-800.css'
+import '@fontsource/nunito/latin-400.css'
+import '@fontsource/nunito/latin-700.css'
+import '@fontsource/nunito/latin-800.css'
+import '@fontsource/lora/cyrillic-400.css'
+import '@fontsource/lora/cyrillic-400-italic.css'
+import '@fontsource/lora/cyrillic-600.css'
+import '@fontsource/lora/latin-400.css'
+import '@fontsource/lora/latin-400-italic.css'
+import '@fontsource/lora/latin-600.css'
