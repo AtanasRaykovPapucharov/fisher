@@ -1,5 +1,5 @@
 <template>
-  <section ref="root" class="game-panel fish-fight" :class="{ legendary: fish.legendary }">
+  <section ref="root" class="game-panel fish-fight" :class="{ legendary: fish.legendary, 'fx-shake': shaking }">
     <header class="gp-head">
       <q-icon name="phishing" size="22px" />
       <h3>{{ t('fight.title') }}</h3>
@@ -8,7 +8,7 @@
     </header>
 
     <!-- arena -->
-    <div class="ff-arena" :style="{ '--bend': bend }">
+    <div ref="arena" class="ff-arena" :style="{ '--bend': bend }">
       <svg viewBox="0 0 320 130" class="ff-svg" aria-hidden="true">
         <defs>
           <linearGradient id="ffWater" x1="0" y1="0" x2="0" y2="1">
@@ -21,22 +21,43 @@
           <path d="M20 70 h30 M90 86 h40 M190 74 h26 M250 96 h40 M40 110 h30" />
         </g>
         <!-- fish shadow -->
-        <g class="ff-fish" :style="{ transform: `translate(${fishX}px, ${fishY}px)` }"><g class="ff-fish-body" :key="round" :class="{ pulling: lastOutcome === 'lose', tired: staminaPct < .35 }">
+        <g v-if="phase !== 'strike'" class="ff-fish" :style="{ transform: `translate(${fishX}px, ${fishY}px)` }"><g class="ff-fish-body" :key="round" :class="{ pulling: lastOutcome === 'lose', tired: staminaPct < .35 }">
           <ellipse cx="0" cy="0" :rx="18 + fishSize * 10" :ry="7 + fishSize * 3" fill="#06121f" opacity=".55" />
           <path :d="`M${16 + fishSize * 10} 0 l${10 + fishSize * 4} -${7 + fishSize * 2} v${14 + fishSize * 4}z`" fill="#06121f" opacity=".55" />
           <ellipse cx="0" cy="-2" :rx="24 + fishSize * 12" ry="3" fill="none" stroke="#fff" stroke-opacity=".25" />
         </g></g>
         <!-- rod & line -->
         <path :d="rodPath" stroke="#1d1d1d" stroke-width="4" fill="none" stroke-linecap="round" />
-        <path :d="linePath" :stroke="tensionColor" stroke-width="1.6" fill="none" />
+        <path v-if="phase !== 'strike'" :d="linePath" :stroke="tensionColor" stroke-width="1.6" fill="none" />
+        <path v-else d="M200 20 Q205 40 160 62" stroke="#e9f6f4" stroke-width="1.2" fill="none" opacity=".7" />
         <rect x="6" y="104" width="34" height="10" rx="5" fill="#c9955a" transform="rotate(-38 23 109)" />
         <circle cx="34" cy="100" r="7" fill="#c9ccd1" stroke="#555" stroke-width="1.5" />
       </svg>
       <div v-if="phase === 'fight' && lastOutcome" class="ff-toast" :class="lastOutcome" :key="round">{{ outcomeText }}</div>
+
+      <!-- strike mini-game -->
+      <div v-if="phase === 'strike'" class="ff-strike" :class="strikeState">
+        <svg viewBox="0 0 120 90" class="ff-float" aria-hidden="true">
+          <g class="ripples"><ellipse cx="60" cy="62" rx="16" ry="3" /><ellipse cx="60" cy="62" rx="28" ry="5" /><ellipse cx="60" cy="62" rx="42" ry="8" /></g>
+          <g class="float-body">
+            <path d="M60 62 V82" stroke="#cfe" stroke-width="1" opacity=".5" />
+            <path d="M55 58 Q60 68 65 58 L63 44 L57 44Z" fill="#f2f2f2" />
+            <path d="M57 44 L63 44 L61.5 26 L58.5 26Z" fill="#ff6a2b" />
+          </g>
+        </svg>
+        <div class="ff-strike-now" v-if="strikeState === 'dip'">{{ t('fight.now') }}</div>
+      </div>
+    </div>
+
+    <div v-if="phase === 'strike'" ref="strikeUi" class="ff-strike-ui">
+      <p class="gp-question">{{ strikeMsg || t('fight.strikeHint') }}</p>
+      <q-btn v-if="!strikeResult" unelevated rounded no-caps size="xl" class="full-width btn-strong ff-strike-btn"
+        :color="strikeState === 'dip' ? 'positive' : 'accent'" text-color="dark" icon="bolt" :label="t('fight.strike')"
+        @pointerdown.prevent="strike" @keyup.enter="strike" />
     </div>
 
     <!-- meters -->
-    <div class="ff-meters">
+    <div v-show="phase !== 'strike'" class="ff-meters">
       <div class="ff-meter">
         <div class="ff-meter-label"><span>{{ t('fight.tension') }}</span><b>{{ tension }} / {{ tensionMax }}</b></div>
         <div class="ff-segs">
@@ -49,7 +70,7 @@
       </div>
     </div>
 
-    <div class="ff-stats">
+    <div v-show="phase !== 'strike'" class="ff-stats">
       <div><q-icon name="pan_tool" /> {{ t('stats.skill') }} {{ game.state.stats.skill }}<b v-if="bonus" class="bonus"> {{ bonus > 0 ? '+' : '' }}{{ bonus }}</b></div>
       <div><q-icon name="bolt" /> {{ t('stats.energy') }} {{ game.state.stats.energy }}</div>
       <div><q-icon name="fitness_center" /> {{ t('fight.strength') }} {{ hidden ? '?' : fish.strength }}</div>
@@ -84,6 +105,7 @@
           <div class="btn-hint">{{ t('fight.giveHint') }}</div>
         </div>
       </q-btn>
+      <div class="ff-keys gt-sm"><q-icon name="keyboard" /> {{ t('fight.keys') }}</div>
     </div>
 
     <!-- landing without net -->
@@ -115,9 +137,11 @@
 </template>
 
 <script setup>
-import { ref, computed, watch, nextTick } from 'vue'
+import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { FISH } from '@/data/fish'
 import { useGameStore, roll2 } from '@/stores/game'
+import { useProfileStore } from '@/stores/profile'
+import { confetti } from '@/composables/useFx'
 import { useTr } from '@/composables/useTr'
 import DicePair from './DicePair.vue'
 import StatTest from './StatTest.vue'
@@ -126,6 +150,7 @@ import FishArt from './FishArt.vue'
 const props = defineProps({ spec: { type: String, required: true } })
 const emit = defineEmits(['done'])
 const game = useGameStore()
+const profile = useProfileStore()
 const { tr, t } = useTr()
 
 const fishId = game.pickFish(props.spec)
@@ -135,7 +160,7 @@ const fishSize = Math.min(1.6, fish.weight[1] / 12)
 
 const stamina = ref(fish.stamina)
 const tension = ref(0)
-const phase = ref('fight')
+const phase = ref('strike')
 const rolling = ref(false)
 const lastRoll = ref(null)
 const lastOutcome = ref(null)
@@ -143,9 +168,68 @@ const round = ref(0)
 const weight = ref(0)
 const reason = ref(null)
 const root = ref(null)
+const shaking = ref(false)
+const netless = ref(false)
+
+// ---------- strike mini-game: tap when the float dips ----------
+const strikeState = ref('wait') // wait | dip | done
+const strikeResult = ref(null)
+const strikeMsg = ref('')
+let dipAt = 0
+let timers = []
+const later = (fn, ms) => timers.push(setTimeout(fn, ms))
+
+function startStrike () {
+  strikeState.value = 'wait'
+  const delay = 1200 + Math.random() * 2300
+  later(() => {
+    if (strikeResult.value) return
+    strikeState.value = 'dip'
+    dipAt = performance.now()
+    profile.vibrate(40)
+    later(() => { if (!strikeResult.value) resolveStrike('late') }, fish.legendary ? 650 : 900)
+  }, delay)
+}
+
+function strike () {
+  if (strikeResult.value) return
+  if (strikeState.value !== 'dip') return resolveStrike('early')
+  const rt = performance.now() - dipAt
+  resolveStrike(rt < 380 ? 'perfect' : 'good')
+}
+
+function resolveStrike (kind) {
+  strikeResult.value = kind
+  strikeState.value = 'done'
+  if (kind === 'perfect') { stamina.value -= 2; profile.vibrate([20, 30, 20]) }
+  if (kind === 'early' || kind === 'late') tension.value += 1
+  strikeMsg.value = t(`fight.strike_${kind}`)
+  later(() => { phase.value = 'fight' }, 1300)
+}
+
+function onKey (e) {
+  if (e.target?.closest?.('input, textarea')) return
+  if (e.code === 'Space' || e.key === ' ') {
+    if (phase.value === 'strike') { e.preventDefault(); strike() } else if (phase.value === 'fight' && !rolling.value) { e.preventDefault(); reel() }
+  }
+  if ((e.key === 'g' || e.key === 'G') && phase.value === 'fight' && !rolling.value && tension.value > 0) giveLine()
+}
+// the float only starts to nibble once the player can actually see it
+const arena = ref(null)
+const strikeUi = ref(null)
+let io = null
+onMounted(() => {
+  window.addEventListener('keydown', onKey)
+  if (!('IntersectionObserver' in window)) return startStrike()
+  io = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { io.disconnect(); io = null; startStrike() }
+  }, { threshold: 1, rootMargin: '0px 0px -72px 0px' }) // 72px ≈ bottom navigation
+  io.observe(strikeUi.value || arena.value)
+})
+onBeforeUnmount(() => { timers.forEach(clearTimeout); io?.disconnect(); window.removeEventListener('keydown', onKey) })
 
 watch(phase, (p) => {
-  if (p === 'fight') return
+  if (p === 'fight' || p === 'strike') return
   nextTick(() => setTimeout(() => {
     const el = root.value?.querySelector(p === 'net' ? '.stat-test' : '.ff-result')
     el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
@@ -200,6 +284,7 @@ function reel () {
       tension.value += 2
       stamina.value -= 1
       game.spendEnergy(1)
+      profile.vibrate(25)
       lastOutcome.value = 'lose'
     } else {
       stamina.value -= 1
@@ -233,18 +318,25 @@ function evaluate () {
 }
 
 function onNetTest (res) {
-  if (res.success) win()
+  if (res.success) { netless.value = true; win() }
   else lose('escaped')
 }
 
 function win () {
-  game.addCatch(fishId, weight.value)
+  game.addCatch(fishId, weight.value, { netless: netless.value })
   game.consumeFightModifiers()
   phase.value = 'won'
+  profile.vibrate([30, 30, 60])
+  if (fish.legendary || weight.value >= 10) later(() => confetti(fish.legendary ? 160 : 80), 250)
 }
 
 function lose (r) {
   reason.value = r
+  if (r === 'snapped') {
+    shaking.value = true
+    profile.vibrate([80, 50, 80])
+    later(() => { shaking.value = false }, 500)
+  }
   game.consumeFightModifiers()
   phase.value = 'lost'
 }
@@ -255,6 +347,22 @@ function finish () {
 </script>
 
 <style lang="scss" scoped>
+.ff-strike { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(180deg, rgba(143, 198, 207, .0) 0%, rgba(11, 42, 58, .15) 100%); }
+.ff-float { width: 46%; max-width: 200px; overflow: visible; }
+.ff-float .ripples ellipse { fill: none; stroke: #fff; stroke-opacity: .5; transform-box: fill-box; transform-origin: center; opacity: 0; }
+.ff-float .float-body { transform-box: fill-box; transform-origin: 50% 100%; animation: ffBob 1.4s ease-in-out infinite; }
+.ff-strike.wait .float-body { animation: ffNibble 1.1s ease-in-out infinite; }
+.ff-strike.dip .float-body { animation: none; transform: translateY(16px); transition: transform .08s ease-in; }
+.ff-strike.dip .ripples ellipse { animation: ffRipple .6s ease-out infinite; }
+.ff-strike.dip .ripples ellipse:nth-child(2) { animation-delay: .12s; }
+.ff-strike.dip .ripples ellipse:nth-child(3) { animation-delay: .24s; }
+.ff-strike-now { position: absolute; top: 10px; font: 900 22px var(--font-ui); color: #fff; background: #2e8b57; padding: 4px 14px; border-radius: 99px; animation: ffNow .3s ease infinite alternate; }
+.ff-strike-ui { margin-top: 4px; }
+.ff-strike-btn { min-height: 64px; font-size: 20px !important; touch-action: manipulation; user-select: none; }
+@keyframes ffBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+@keyframes ffNibble { 0%, 70%, 100% { transform: translateY(0) rotate(0); } 75% { transform: translateY(3px) rotate(-4deg); } 85% { transform: translateY(1px) rotate(3deg); } }
+@keyframes ffRipple { from { transform: scale(.5); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+@keyframes ffNow { from { transform: scale(1); } to { transform: scale(1.12); } }
 .fish-fight.legendary { box-shadow: 0 0 0 2px var(--gold), 0 12px 30px rgba(233, 180, 76, .35); }
 .ff-legend { font: 800 11px var(--font-ui); letter-spacing: .1em; color: var(--ink); background: var(--gold); padding: 4px 8px; border-radius: 99px; }
 .ff-arena { position: relative; border-radius: 14px; overflow: hidden; background: #8fc6cf; margin: 6px 0 12px; }
@@ -286,6 +394,7 @@ function finish () {
 .ff-actions { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
 @media (min-width: 600px) { .ff-actions { grid-template-columns: 1fr 1fr; } }
 .btn-hint { font: 600 11px/1.2 var(--font-ui); opacity: .75; }
+.ff-keys { grid-column: 1 / -1; text-align: center; font: 600 12px var(--font-ui); opacity: .6; }
 .ff-result {
   text-align: center; margin-top: 14px; padding: 16px; border-radius: 16px;
   background: rgba(255, 255, 255, .06);

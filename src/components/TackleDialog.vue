@@ -37,16 +37,16 @@ const cat = computed(() => item.value && TACKLE_CATEGORIES.find(c => c.id === it
 </script>
 
 <style lang="scss" scoped>
-.tackle-dialog { width: 560px; max-width: 100vw; border-radius: 22px; background: var(--paper); }
+.tackle-dialog { width: 560px; max-width: 100vw; border-radius: 22px; background: var(--surface-2); }
 .td-hero {
   position: relative; display: grid; place-items: center; padding: 28px 0 18px;
-  background: radial-gradient(circle at 50% 55%, #ffffff 0, #dcebe6 60%, #c4ddd6 100%);
+  background: var(--art-bg-lg);
 }
-.td-close { position: absolute; top: 8px; right: 8px; background: rgba(255, 255, 255, .7); }
+.td-close { position: absolute; top: 8px; right: 8px; background: rgba(255, 255, 255, .7); color: var(--ink); }
 .td-cat { font: 800 11px var(--font-ui); text-transform: uppercase; letter-spacing: .1em; color: var(--teal); }
-.td-title { font: 800 26px/1.15 var(--font-ui); margin: 4px 0 8px; color: var(--ink); }
-.td-spec { display: inline-flex; gap: 6px; align-items: center; font: 700 13px var(--font-ui); background: #fff; border-radius: 99px; padding: 6px 12px; color: #3a4a50; }
-.td-desc { font: 16px/1.65 var(--font-story); margin: 14px 0; color: #24343a; }
-.td-sub { font: 800 14px var(--font-ui); text-transform: uppercase; letter-spacing: .06em; color: var(--ink); margin: 0 0 8px; }
-.td-tips { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; li { display: flex; gap: 8px; font: 15px/1.5 var(--font-ui); background: #fff; border-radius: 12px; padding: 10px 12px; } }
+.td-title { font: 800 26px/1.15 var(--font-ui); margin: 4px 0 8px; color: var(--heading); }
+.td-spec { display: inline-flex; gap: 6px; align-items: center; font: 700 13px var(--font-ui); background: var(--surface); border-radius: 99px; padding: 6px 12px; color: var(--muted); }
+.td-desc { font: 16px/1.65 var(--font-story); margin: 14px 0; color: var(--text); }
+.td-sub { font: 800 14px var(--font-ui); text-transform: uppercase; letter-spacing: .06em; color: var(--heading); margin: 0 0 8px; }
+.td-tips { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; li { display: flex; gap: 8px; font: 15px/1.5 var(--font-ui); background: var(--surface); border-radius: 12px; padding: 10px 12px; } }
 </style>

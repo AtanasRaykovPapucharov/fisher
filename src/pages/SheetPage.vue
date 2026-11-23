@@ -22,10 +22,10 @@
           </div>
         </div>
         <div class="bonus-line">
-          <q-chip dense icon="phishing" color="white">{{ t('sheet.fightBonus', { n: game.fightBonus('') }) }}</q-chip>
-          <q-chip dense icon="gesture" color="white">{{ t('sheet.tensionMax', { n: game.tensionMax }) }}</q-chip>
-          <q-chip dense icon="payments" color="white">{{ game.state.coins }} {{ t('shop.price', { n: '' }).trim() }}</q-chip>
-          <q-chip v-if="game.state.peg" dense icon="map" color="white">{{ tr(PEGS[game.state.peg].name) }}</q-chip>
+          <q-chip dense icon="phishing" class="chip-soft">{{ t('sheet.fightBonus', { n: game.fightBonus('') }) }}</q-chip>
+          <q-chip dense icon="gesture" class="chip-soft">{{ t('sheet.tensionMax', { n: game.tensionMax }) }}</q-chip>
+          <q-chip dense icon="payments" class="chip-soft">{{ game.state.coins }} {{ t('shop.price', { n: '' }).trim() }}</q-chip>
+          <q-chip v-if="game.state.peg" dense icon="map" class="chip-soft">{{ tr(PEGS[game.state.peg].name) }}</q-chip>
         </div>
       </section>
 
@@ -98,21 +98,21 @@ function use (id) {
 
 <style lang="scss" scoped>
 .sheet-page { padding-bottom: 40px; }
-.sheet-block { background: #fff; border-radius: 22px; padding: 16px; margin-bottom: 14px; h2 { margin: 0 0 10px; font: 800 14px var(--font-ui); text-transform: uppercase; letter-spacing: .08em; color: var(--teal); } }
+.sheet-block { background: var(--surface); border-radius: 22px; padding: 16px; margin-bottom: 14px; h2 { margin: 0 0 10px; font: 800 14px var(--font-ui); text-transform: uppercase; letter-spacing: .08em; color: var(--teal); } }
 .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.stat-card { background: var(--paper); border-radius: 14px; padding: 10px 12px; display: grid; grid-template-columns: auto 1fr auto; gap: 4px 8px; align-items: center; .q-linear-progress { grid-column: 1 / -1; } }
+.stat-card { background: var(--surface-3); border-radius: 14px; padding: 10px 12px; display: grid; grid-template-columns: auto 1fr auto; gap: 4px 8px; align-items: center; .q-linear-progress { grid-column: 1 / -1; } }
 .sc-name { font: 700 13px var(--font-ui); }
 .sc-val { font: 800 22px var(--font-ui); small { font-size: 12px; opacity: .55; } }
-.bonus-line { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; .q-chip { box-shadow: inset 0 0 0 1px rgba(11, 42, 58, .12); font-weight: 700; } }
-.muted { color: #7a8a8f; margin: 0; }
+.bonus-line { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; .q-chip { box-shadow: inset 0 0 0 1px var(--border); font-weight: 700; } }
+.muted { color: var(--muted); margin: 0; }
 .items { display: grid; gap: 8px; }
-.item { display: flex; align-items: center; gap: 10px; background: var(--paper); border-radius: 14px; padding: 8px 10px; }
-.item-art { border-radius: 10px; background: #fff; flex: none; }
+.item { display: flex; align-items: center; gap: 10px; background: var(--surface-3); border-radius: 14px; padding: 8px 10px; }
+.item-art { border-radius: 10px; background: var(--surface); flex: none; }
 .item-art--icon { width: 52px; height: 52px; display: grid; place-items: center; color: var(--sun); }
 .item-body { flex: 1; b { display: block; font: 800 15px var(--font-ui); } small { font: 700 12px var(--font-ui); color: var(--teal); } }
 .score-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--ink); color: var(--gold); font: 800 15px var(--font-ui); padding: 8px 14px; border-radius: 99px; margin-bottom: 10px; }
 .catches { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
-.catch { display: flex; gap: 8px; align-items: center; background: var(--paper); border-radius: 14px; padding: 6px 10px 6px 6px; b { display: block; font: 800 14px var(--font-ui); } small { font: 600 12px var(--font-ui); color: #5a6a70; } &.counts { box-shadow: inset 0 0 0 2px #2e8b57; } }
+.catch { display: flex; gap: 8px; align-items: center; background: var(--surface-3); border-radius: 14px; padding: 6px 10px 6px 6px; b { display: block; font: 800 14px var(--font-ui); } small { font: 600 12px var(--font-ui); color: var(--muted); } &.counts { box-shadow: inset 0 0 0 2px #2e8b57; } }
 .catch-art { width: 84px; flex: none; }
 .mini-cards { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
 </style>

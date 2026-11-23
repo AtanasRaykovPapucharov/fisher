@@ -6,7 +6,7 @@
       <p class="page-intro">{{ t('newGame.intro') }}</p>
     </header>
 
-    <q-input v-model="name" outlined rounded :label="t('newGame.nameLabel')" maxlength="20" class="name-input" bg-color="white">
+    <q-input v-model="name" outlined rounded :label="t('newGame.nameLabel')" maxlength="20" class="name-input field-surface">
       <template #prepend><q-icon name="person" /></template>
     </q-input>
 

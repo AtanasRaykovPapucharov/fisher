@@ -51,8 +51,8 @@ export const RULES = [
     body: [
       L('По пътя ще намираш карти: умения, спомени, улики и доказателства. Картите в ръката ти дават постоянни бонуси (например +1 в боя) и отключват избори.',
         'Along the way you’ll find cards: skills, memories, clues and evidence. Cards in your hand give permanent bonuses (e.g. +1 in fights) and unlock choices.'),
-      L('Всяка открита карта влиза в колекцията ти завинаги. Можеш ли да събереш всички 17 – включително двете легендарни?',
-        'Every card you discover joins your collection forever. Can you collect all 17 – including the two legendary ones?')
+      L('Всяка открита карта влиза в колекцията ти завинаги. Можеш ли да събереш всички 22 – включително трите легендарни?',
+        'Every card you discover joins your collection forever. Can you collect all 22 – including the three legendary ones?')
     ]
   },
   {

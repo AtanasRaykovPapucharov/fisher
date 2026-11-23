@@ -53,8 +53,8 @@ export const ITEMS = {
     tackle: 'line_mono', icon: 'gesture', price: 4,
     name: { bg: 'Здраво влакно 0,35', en: 'Strong 0.35 line' },
     text: { bg: 'Понася яки напъни.', en: 'Takes heavy runs.' },
-    bonus: { tension: 1 },
-    bonusText: { bg: '+1 издръжливост на влакното', en: '+1 line tension limit' }
+    bonus: { tension: 1, protect: ['snag'] },
+    bonusText: { bg: '+1 издръжливост, пази от „Закачка“', en: '+1 tension, protects from “Snag”' }
   },
   boilies: {
     tackle: 'bait_boilie', icon: 'circle', price: 4,
@@ -83,6 +83,13 @@ export const ITEMS = {
     text: { bg: 'Изяж ги, когато силите ти свършват (+4 Енергия).', en: 'Eat them when you run low (+4 Energy).' },
     bonus: { consumable: { energy: 4 } },
     bonusText: { bg: 'Еднократно: +4 Енергия', en: 'One use: +4 Energy' }
+  },
+  nikiLure: {
+    tackle: 'lure_spinner', icon: 'auto_awesome',
+    name: { bg: 'Блесната на Ники', en: 'Niki’s Spinner' },
+    text: { bg: 'Сребърна, номер три. „Костурите я обожават.“', en: 'Silver, size three. “Perch love it.”' },
+    bonus: { test: { skill: 1 } },
+    bonusText: { bg: '+1 на Сръчност', en: '+1 Skill tests' }
   },
   vitoMat: {
     tackle: 'acc_mat', icon: 'bed',

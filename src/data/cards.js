@@ -160,6 +160,56 @@ export const CARDS = {
     bonus: { compWeight: 0.1, king: 1 },
     bonusText: { bg: '+10% тегло на маратона, +1 срещу Царя', en: '+10% weight in the marathon, +1 vs the King' }
   },
+  logbook: {
+    type: 'mystery', rarity: 'rare', art: 'ledger',
+    name: { bg: 'Кантарната книга', en: 'The Weigh-in Book' },
+    text: {
+      bg: 'Страница от ’94 с поправени тегла – друго мастило, чужд почерк.',
+      en: 'A page from ’94 with altered weights – different ink, a stranger’s hand.'
+    },
+    bonus: { test: { patience: 1 } },
+    bonusText: { bg: '+1 на Търпение (детективски нюх)', en: '+1 Patience tests (a detective’s nose)' }
+  },
+  nikiPromise: {
+    type: 'evidence', rarity: 'epic', art: 'promise',
+    name: { bg: 'Обещанието на Ники', en: 'Niki’s Promise' },
+    text: {
+      bg: '„Ти ми спаси живота. Когато дойде моментът, ще кажа истината.“',
+      en: '“You saved my life. When the time comes, I’ll tell the truth.”'
+    },
+    bonus: { test: { luck: 1 } },
+    bonusText: { bg: 'Свидетел · +1 Късмет', en: 'Witness · +1 Luck' }
+  },
+  nikiMap: {
+    type: 'skill', rarity: 'epic', art: 'depthMap',
+    name: { bg: 'Картата на дъното', en: 'The Bottom Map' },
+    text: {
+      bg: 'Чакълести гърбици, коренища и ямата, в която шараните спят – начертано на ръка.',
+      en: 'Gravel bars, roots and the hollow where the carp sleep – drawn by hand.'
+    },
+    bonus: { compFight: 1, compWeight: 0.1 },
+    bonusText: { bg: '+1 бой и +10% тегло на маратона', en: '+1 fight & +10% weight in the marathon' }
+  },
+  swapPhoto: {
+    type: 'evidence', rarity: 'epic', art: 'nightPhoto',
+    name: { bg: 'Снимката в 3:04', en: 'The 3:04 Photo' },
+    text: {
+      bg: 'Зърнеста нощна снимка: червена шапка, лодка без светлини и торба, пълна с шарани.',
+      en: 'A grainy night shot: a red cap, a boat with no lights and a sack full of carp.'
+    },
+    bonus: {},
+    bonusText: { bg: 'Доказателство', en: 'Evidence' }
+  },
+  vitoHook: {
+    type: 'legend', rarity: 'legendary', art: 'twinHooks',
+    name: { bg: 'Кукичката на Вито', en: 'Vito’s Hook' },
+    text: {
+      bg: 'Тридесет години в устата на Царя. Сега двете месингови кукички отново са заедно.',
+      en: 'Thirty years in the King’s mouth. Now the two brass hooks are together again.'
+    },
+    bonus: {},
+    bonusText: { bg: 'Легенда', en: 'Legend' }
+  },
   kingScale: {
     type: 'legend', rarity: 'legendary', art: 'crownScale',
     name: { bg: 'Люспата на Царя', en: 'The King’s Scale' },

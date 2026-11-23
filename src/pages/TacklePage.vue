@@ -8,7 +8,7 @@
       </header>
 
       <div class="filters">
-        <q-input v-model="query" dense outlined rounded bg-color="white" :placeholder="t('tackle.search')" class="search" clearable>
+        <q-input v-model="query" dense outlined rounded class="search field-surface" :placeholder="t('tackle.search')" clearable>
           <template #prepend><q-icon name="search" /></template>
         </q-input>
         <div class="cat-chips" role="tablist">
@@ -73,31 +73,31 @@ function open (id) {
 
 <style lang="scss" scoped>
 .tackle-page { padding-bottom: 40px; }
-.filters { position: sticky; top: 0; z-index: 4; background: rgba(251, 246, 234, .94); backdrop-filter: blur(8px); padding: 8px 0; margin: 0 -16px 8px; padding-left: 16px; padding-right: 16px; }
+.filters { position: sticky; top: 0; z-index: 4; background: var(--sticky-bg); backdrop-filter: blur(8px); padding: 8px 0; margin: 0 -16px 8px; padding-left: 16px; padding-right: 16px; }
 .search { max-width: 420px; margin-bottom: 8px; }
 .cat-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
 .cat-chip {
   all: unset; cursor: pointer; flex: none; display: inline-flex; align-items: center; gap: 6px;
-  padding: 8px 12px; border-radius: 99px; background: #fff; color: var(--ink); font: 700 13px var(--font-ui);
-  box-shadow: inset 0 0 0 1px rgba(11, 42, 58, .12);
+  padding: 8px 12px; border-radius: 99px; background: var(--surface); color: var(--heading); font: 700 13px var(--font-ui);
+  box-shadow: inset 0 0 0 1px var(--border);
   &.active { background: var(--ink); color: var(--gold); box-shadow: none; }
   &:focus-visible { outline: 2px solid var(--sun); }
 }
 .tk-group { margin-top: 18px; }
-.tk-group-title { font: 800 18px var(--font-ui); color: var(--ink); display: flex; align-items: center; gap: 8px; margin: 0 0 10px; .q-icon { color: var(--teal); } }
+.tk-group-title { font: 800 18px var(--font-ui); color: var(--heading); display: flex; align-items: center; gap: 8px; margin: 0 0 10px; .q-icon { color: var(--teal); } }
 .tk-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 .tk-card {
   all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: start;
-  background: #fff; border-radius: 18px; padding: 12px; box-shadow: 0 2px 0 rgba(11, 42, 58, .07);
+  background: var(--surface); border-radius: 18px; padding: 12px; box-shadow: 0 2px 0 rgba(11, 42, 58, .07);
   transition: transform .15s, box-shadow .15s;
   &:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(11, 42, 58, .12); }
   &:focus-visible { outline: 3px solid var(--sun); }
 }
-.tk-art { width: 96px; height: 96px; border-radius: 14px; padding: 6px; background: radial-gradient(circle at 50% 45%, #fff, #dcebe6); }
+.tk-art { width: 96px; height: 96px; border-radius: 14px; padding: 6px; background: var(--art-bg); }
 .tk-body {
   min-width: 0;
-  b { display: block; font: 800 16px/1.2 var(--font-ui); color: var(--ink); }
+  b { display: block; font: 800 16px/1.2 var(--font-ui); color: var(--heading); }
   small { display: block; font: 700 12px var(--font-ui); color: var(--teal); margin: 3px 0 4px; }
-  p { margin: 0; font: 14px/1.45 var(--font-ui); color: #4a5a60; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  p { margin: 0; font: 14px/1.45 var(--font-ui); color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 }
 </style>

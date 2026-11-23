@@ -6,6 +6,7 @@ import { CARDS } from '@/data/cards'
 import { ITEMS } from '@/data/items'
 import { EVENTS, EVENT_ORDER } from '@/data/events'
 import { FISH, PEG_TABLES, PEGS } from '@/data/fish'
+import { useProfileStore } from './profile'
 
 const SAVE_KEY = 'ribarya-save-v1'
 const COLLECTION_KEY = 'ribarya-collection-v1'
@@ -127,6 +128,7 @@ export const useGameStore = defineStore('game', () => {
             state.cards.push(v)
             state.reveal.push(v)
             if (!collection.cards.includes(v)) collection.cards.push(v)
+            useProfileStore().onCard(v, collection.cards.length)
             out.push({ type: 'card', id: v })
           }
         } else if (k === 'item') {
@@ -138,6 +140,7 @@ export const useGameStore = defineStore('game', () => {
           state.items = state.items.filter(i => i !== v)
         } else if (k === 'flag') {
           state.flags[v] = true
+          useProfileStore().onFlag(v)
         } else if (k === 'coins') {
           state.coins = Math.max(0, state.coins + v)
           out.push({ type: 'coins', value: v })
@@ -181,6 +184,7 @@ export const useGameStore = defineStore('game', () => {
     state.stats = { ...rolled }
     state.initial = { ...rolled }
     state.coins = 20
+    useProfileStore().onNewGame(name)
     enter(START_SECTION)
   }
 
@@ -244,7 +248,7 @@ export const useGameStore = defineStore('game', () => {
     return Math.round(w * 10) / 10
   }
 
-  function addCatch (fishId, weight) {
+  function addCatch (fishId, weight, meta = {}) {
     const f = FISH[fishId]
     state.catches.push({
       fish: fishId,
@@ -255,6 +259,7 @@ export const useGameStore = defineStore('game', () => {
       section: state.section
     })
     if (!collection.fish.includes(fishId)) collection.fish.push(fishId)
+    useProfileStore().onCatch(fishId, weight, meta)
   }
 
   function consumeFightModifiers () {

@@ -60,8 +60,8 @@ function showInfo (key) {
   all: unset; cursor: pointer; flex: none;
   display: inline-flex; align-items: center; gap: 5px;
   padding: 6px 10px; border-radius: 99px;
-  background: #fffaf0; color: var(--ink);
-  box-shadow: 0 1px 0 rgba(11, 42, 58, .12), inset 0 0 0 1px rgba(11, 42, 58, .08);
+  background: var(--surface-2); color: var(--heading);
+  box-shadow: 0 1px 0 rgba(11, 42, 58, .12), inset 0 0 0 1px var(--border);
   font: 600 12px var(--font-ui);
   b { font: 800 15px var(--font-ui); }
   &:focus-visible { outline: 2px solid var(--teal); }
@@ -74,7 +74,7 @@ function showInfo (key) {
 }
 .sb-label { opacity: .7; }
 @media (max-width: 420px) { .sb-chip .sb-label { display: none; } }
-.sb-clock { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; padding-left: 6px; flex: none; font: 700 12px var(--font-ui); color: var(--ink); }
+.sb-clock { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; padding-left: 6px; flex: none; font: 700 12px var(--font-ui); color: var(--heading); }
 .sb-clock :deep(.q-circular-progress) { background: var(--ink); border-radius: 50%; }
 .sb-clock-val { font: 800 11px var(--font-ui); }
 @media (max-width: 480px) { .sb-clock .sb-label { display: none; } .stat-bar { gap: 4px; } .sb-chip { padding: 6px 8px; } }

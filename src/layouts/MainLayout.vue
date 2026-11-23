@@ -14,11 +14,15 @@
         </router-link>
         <q-space />
         <nav v-if="$q.screen.gt.sm" class="top-nav" aria-label="main">
-          <router-link v-for="n in NAV" :key="n.to" :to="n.to" class="top-link" :active-class="n.to === '/' ? '' : 'active'" exact-active-class="active">
+          <router-link v-for="n in TOP_NAV" :key="n.to" :to="n.to" class="top-link" active-class="active">
             {{ t(n.label) }}
           </router-link>
         </nav>
-        <LangSwitch class="q-ml-sm" />
+        <ThemeToggle />
+        <LangSwitch v-if="$q.screen.gt.xs" class="q-ml-xs" />
+        <router-link to="/profile" class="hdr-avatar" :aria-label="t('nav.profile')">
+          <AvatarImg :id="profile.p.avatar" size="34px" />
+        </router-link>
       </q-toolbar>
     </q-header>
 
@@ -26,6 +30,7 @@
       <div class="drawer-head">
         <b>{{ t('app.short') }}</b>
         <small>{{ t('app.subtitle') }}</small>
+        <LangSwitch class="q-mt-md self-start" />
       </div>
       <q-list padding>
         <q-item v-for="n in NAV" :key="n.to" clickable v-ripple :to="n.to" :exact="n.to === '/'" active-class="drawer-active" @click="drawer = false">
@@ -46,7 +51,8 @@
     <q-footer v-if="$q.screen.lt.md" class="bottom-nav" bordered>
       <nav class="bn-inner" aria-label="tabs">
         <router-link v-for="n in TABS" :key="n.to" :to="n.to" class="bn-item" active-class="active">
-          <q-icon :name="n.icon" size="24px" />
+          <AvatarImg v-if="n.avatar" :id="profile.p.avatar" size="26px" class="bn-avatar" />
+          <q-icon v-else :name="n.icon" size="24px" />
           <span>{{ t(n.label) }}</span>
         </router-link>
       </nav>
@@ -61,9 +67,13 @@ import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import LangSwitch from '@/components/LangSwitch.vue'
 import CardReveal from '@/components/CardReveal.vue'
+import ThemeToggle from '@/components/ThemeToggle.vue'
+import AvatarImg from '@/components/AvatarImg.vue'
+import { useProfileStore } from '@/stores/profile'
 
 const { t } = useI18n()
 const drawer = ref(false)
+const profile = useProfileStore()
 
 const NAV = [
   { to: '/', label: 'nav.home', icon: 'home' },
@@ -73,14 +83,16 @@ const NAV = [
   { to: '/fish', label: 'nav.fish', icon: 'set_meal' },
   { to: '/tips', label: 'nav.tips', icon: 'lightbulb' },
   { to: '/cards', label: 'nav.cards', icon: 'style' },
-  { to: '/sheet', label: 'nav.sheet', icon: 'backpack' }
+  { to: '/sheet', label: 'nav.sheet', icon: 'backpack' },
+  { to: '/profile', label: 'nav.profile', icon: 'person' }
 ]
+const TOP_NAV = NAV.filter(n => !['/', '/profile'].includes(n.to))
 const TABS = [
   { to: '/play', label: 'nav.play', icon: 'auto_stories' },
-  { to: '/rules', label: 'nav.rules', icon: 'menu_book' },
   { to: '/tackle', label: 'nav.tackle', icon: 'phishing' },
   { to: '/cards', label: 'nav.cards', icon: 'style' },
-  { to: '/sheet', label: 'nav.sheet', icon: 'backpack' }
+  { to: '/sheet', label: 'nav.sheet', icon: 'backpack' },
+  { to: '/profile', label: 'nav.profile', icon: 'person', avatar: true }
 ]
 </script>
 
@@ -91,6 +103,8 @@ const TABS = [
   padding-top: env(safe-area-inset-top);
 }
 .app-toolbar { min-height: 58px; gap: 6px; max-width: 1180px; margin: 0 auto; width: 100%; }
+.hdr-avatar { margin-left: 6px; display: inline-flex; border-radius: 50%; box-shadow: 0 0 0 2px var(--gold); transition: transform .15s; &:hover { transform: scale(1.06); } }
+.bn-avatar { box-shadow: 0 0 0 1.5px currentColor; margin-bottom: -1px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
 .brand-mark { width: 34px; height: 34px; svg { width: 100%; height: 100%; display: block; } }
 .brand-text { display: flex; flex-direction: column; line-height: 1.05; b { font: 800 17px var(--font-ui); } small { font: 600 11px var(--font-ui); color: var(--gold); opacity: .95; } }
@@ -102,12 +116,12 @@ const TABS = [
   &.active { color: var(--ink); background: var(--gold); }
 }
 .drawer-head { background: var(--ink); color: #fff; padding: 22px 18px; display: flex; flex-direction: column; b { font: 800 20px var(--font-ui); } small { color: var(--gold); font: 600 13px var(--font-ui); } }
-.drawer-active { color: var(--teal); background: #e6f1ef; font-weight: 800; }
-.bottom-nav { background: #fffaf0; color: var(--ink); padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid rgba(11, 42, 58, .08); }
+.drawer-active { color: var(--teal); background: var(--surface-3); font-weight: 800; }
+.bottom-nav { background: var(--surface-2); color: var(--heading); padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid var(--border); }
 .bn-inner { display: grid; grid-template-columns: repeat(5, 1fr); }
 .bn-item {
   display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 2px 6px;
-  color: #6a7a7f; text-decoration: none; font: 700 10.5px var(--font-ui); position: relative;
+  color: var(--muted); text-decoration: none; font: 700 10.5px var(--font-ui); position: relative;
   &.active { color: var(--teal); &::before { content: ''; position: absolute; top: 0; left: 28%; right: 28%; height: 3px; border-radius: 0 0 4px 4px; background: var(--sun); } }
 }
 </style>

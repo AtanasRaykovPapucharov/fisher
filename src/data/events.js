@@ -73,6 +73,25 @@ export const EVENTS = {
     effects: [{ energy: -1 }, { nextFight: -1 }],
     guard: { protect: true, text: { bg: 'Челникът свети меко в червено. Всичко е подредено и под ръка.', en: 'Your head torch glows a soft red. Everything is tidy and within reach.' }, effects: [] }
   },
+  shootingStar: {
+    icon: 'auto_awesome', tone: 'good',
+    name: { bg: 'Падаща звезда', en: 'Shooting Star' },
+    text: { bg: 'Ярка следа прорязва небето над върбата. Вито шепне: „Пожелай си нещо. Но не го казвай на глас.“', en: 'A bright streak cuts the sky above the willow. Vito whispers: “Make a wish. But don’t say it out loud.”' },
+    effects: [{ luck: 1 }]
+  },
+  swans: {
+    icon: 'water', tone: 'good',
+    name: { bg: 'Семейство лебеди', en: 'A Family of Swans' },
+    text: { bg: 'Два лебеда и пет сиви малки минават покрай въдиците. Сядаш и просто гледаш. Умът ти се успокоява.', en: 'Two swans and five grey cygnets glide past your rods. You sit and simply watch. Your mind goes still.' },
+    effects: [{ patience: 1 }, { energy: 1 }]
+  },
+  snag: {
+    icon: 'park', tone: 'bad',
+    name: { bg: 'Закачка', en: 'Snag' },
+    text: { bg: 'Нещо голямо взима стръвта и се забива в потопен клон. Влакното скърца. Губиш монтажа и половин час.', en: 'Something big grabs the bait and dives into a sunken branch. The line creaks. You lose the rig and half an hour.' },
+    effects: [{ nextFight: -1 }, { energy: -1 }],
+    guard: { protect: true, text: { bg: 'Здравото влакно 0,35 издържа! Рибата се откачи, но монтажът е цял.', en: 'The strong 0.35 line holds! The fish came off, but your rig is intact.' }, effects: [] }
+  },
   bobbyVisit: {
     icon: 'volunteer_activism', tone: 'good',
     name: { bg: 'Гост на брега', en: 'A Visitor' },

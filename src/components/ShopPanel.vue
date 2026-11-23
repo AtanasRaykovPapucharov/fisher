@@ -54,13 +54,13 @@ function buy (id) {
 @media (min-width: 700px) { .shop-grid { grid-template-columns: 1fr 1fr; } }
 .shop-item {
   display: grid; grid-template-columns: 64px 1fr; gap: 6px 12px; align-items: center;
-  background: #fffaf0; color: var(--ink); border-radius: 14px; padding: 10px 12px;
-  &.owned { background: #e6f4ea; }
+  background: var(--surface-2); color: var(--heading); border-radius: 14px; padding: 10px 12px;
+  &.owned { background: var(--owned-bg); }
 }
-.shop-art { grid-row: span 2; background: radial-gradient(circle, #fff, #eef3f1); border-radius: 12px; }
+.shop-art { grid-row: span 2; background: var(--art-bg); border-radius: 12px; }
 .shop-art--icon { width: 64px; height: 64px; display: grid; place-items: center; color: var(--sun); }
 .shop-body h4 { font: 800 15px/1.2 var(--font-ui); margin: 0; }
-.shop-body p { font: 13px/1.35 var(--font-ui); margin: 2px 0; color: #4a4a40; }
+.shop-body p { font: 13px/1.35 var(--font-ui); margin: 2px 0; color: var(--muted); }
 .shop-bonus { font: 700 12px var(--font-ui); color: var(--teal); }
 .shop-buy { justify-self: end; grid-column: 2; min-width: 84px; }
 </style>

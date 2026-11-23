@@ -1,0 +1,23 @@
+{
+  "name": "Рибаря – Царят на Тиха вода",
+  "short_name": "Рибаря",
+  "description": "Книга-игра за риболов: зарове, карти, избори, мистерия и 100-часов маратон.",
+  "lang": "bg",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b2a3a",
+  "theme_color": "#0b2a3a",
+  "categories": ["games", "books", "education"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Играй", "url": "/play" },
+    { "name": "Такъми", "url": "/tackle" },
+    { "name": "Профил", "url": "/profile" }
+  ]
+}

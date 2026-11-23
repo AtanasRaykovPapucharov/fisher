@@ -33,16 +33,16 @@ const open = ref(props.startOpen)
 
 <style lang="scss" scoped>
 .tip-box {
-  border-radius: var(--radius-lg); background: #eef6f3; border: 1px solid #cfe3dc; overflow: hidden;
+  border-radius: var(--radius-lg); background: var(--tip-bg); border: 1px solid var(--tip-border); overflow: hidden;
 }
 .tip-head {
   all: unset; box-sizing: border-box; width: 100%; cursor: pointer;
-  display: flex; align-items: center; gap: 12px; padding: 10px 14px; color: var(--ink);
+  display: flex; align-items: center; gap: 12px; padding: 10px 14px; color: var(--heading);
   &:focus-visible { outline: 2px solid var(--teal); outline-offset: -2px; }
 }
 .tip-avatar { width: 40px; height: 40px; flex: none; svg { width: 100%; height: 100%; } }
 .tip-titles { flex: 1; display: flex; flex-direction: column; small { font: 700 11px var(--font-ui); color: var(--teal); text-transform: uppercase; letter-spacing: .06em; } b { font: 800 15px var(--font-ui); } }
-.tip-body { padding: 0 14px 14px; display: grid; gap: 10px; grid-template-columns: 1fr; p { margin: 0; font: 15px/1.6 var(--font-story); color: #2c3a3f; } }
+.tip-body { padding: 0 14px 14px; display: grid; gap: 10px; grid-template-columns: 1fr; p { margin: 0; font: 15px/1.6 var(--font-story); color: var(--text); } }
 .tip-art { max-width: 220px; }
 @media (min-width: 600px) { .tip-body { grid-template-columns: 160px 1fr; align-items: start; } }
 </style>

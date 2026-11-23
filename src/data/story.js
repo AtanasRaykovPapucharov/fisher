@@ -296,7 +296,7 @@ export const STORY = {
     tip: 'release',
     tackle: ['acc_net', 'acc_mat'],
     choices: [
-      { to: '17', label: L('Към дома – с най-широката усмивка', 'Head home – with the widest grin') }
+      { to: '45', label: L('Към дома – с най-широката усмивка', 'Head home – with the widest grin') }
     ]
   },
   16: {
@@ -312,7 +312,7 @@ export const STORY = {
     onEnter: [{ card: 'palomar' }],
     tip: 'knots',
     choices: [
-      { to: '17', label: L('Връзвай, докато пръстите те заболят', 'Tie knots until your fingers ache') }
+      { to: '45', label: L('Връзвай, докато пръстите те заболят', 'Tie knots until your fingers ache') }
     ]
   },
 
@@ -463,6 +463,7 @@ export const STORY = {
     onEnter: [{ card: 'bottleMap' }],
     tip: 'reading',
     choices: [
+      { to: '48', label: L('Провери старата хижа на пазача над стената', 'Check the old keeper’s hut above the dam wall') },
       { to: '27', label: L('Към магазина на Кирчо – време е за подготовка', 'To Kircho’s shop – time to get ready') }
     ]
   },
@@ -533,7 +534,7 @@ export const STORY = {
     ],
     onEnter: [{ card: 'friendship' }, { card: 'bobbyRecipe' }, { flag: 'reunited' }],
     choices: [
-      { to: '31', label: L('„Значи… ще ловим заедно?“', '“So… we’re fishing together?”') }
+      { to: '49', label: L('„Значи… ще ловим заедно?“', '“So… we’re fishing together?”') }
     ]
   },
   30: {
@@ -550,7 +551,7 @@ export const STORY = {
     ],
     onEnter: [{ card: 'truth' }, { card: 'friendship' }, { flag: 'reunited' }],
     choices: [
-      { to: '31', label: L('„Тогава да им покажем на Голиат“', '“Then let’s show Goliath”') }
+      { to: '49', label: L('„Тогава да им покажем на Голиат“', '“Then let’s show Goliath”') }
     ]
   },
 
@@ -636,10 +637,10 @@ export const STORY = {
     ],
     onEnter: [{ hours: 30 }, { energy: -1 }],
     choices: [
-      { to: '36', label: L('Обади се на инспектор Стоянова', 'Call Inspector Stoyanova'), if: { card: 'inspector' }, effects: [{ flag: 'inspectorWatching' }] },
-      { to: '36', label: L('Покажи червената шапка на съдиите', 'Show the red cap to the judges'), if: { card: 'goliathCap' }, effects: [{ flag: 'judgesWarned' }] },
-      { label: L('Иди и им се противопостави (Късмет)', 'Go and confront them (Luck)'), test: { stat: 'luck', success: '36', fail: '36', failEffects: [{ energy: -2 }], successEffects: [{ nextFight: 1 }] } },
-      { to: '36', label: L('Игнорирай ги и смени мястото на въдиците', 'Ignore them and move your rods'), effects: [{ nextFight: -1 }] }
+      { to: '52', label: L('Обади се на инспектор Стоянова', 'Call Inspector Stoyanova'), if: { card: 'inspector' }, effects: [{ flag: 'inspectorWatching' }] },
+      { to: '52', label: L('Покажи червената шапка на съдиите', 'Show the red cap to the judges'), if: { card: 'goliathCap' }, effects: [{ flag: 'judgesWarned' }] },
+      { label: L('Иди и им се противопостави (Късмет)', 'Go and confront them (Luck)'), test: { stat: 'luck', success: '52', fail: '52', failEffects: [{ energy: -2 }], successEffects: [{ nextFight: 1 }] } },
+      { to: '52', label: L('Игнорирай ги и смени мястото на въдиците', 'Ignore them and move your rods'), effects: [{ nextFight: -1 }] }
     ]
   },
   36: {
@@ -737,10 +738,14 @@ export const STORY = {
         'When the King finally slides into the net, the bank erupts in applause. On the wet mat lies a mirror carp as big as a pig, with scales like old gold coins. On his back – a crown-shaped scar.'),
       P('Вито и Боби плачат открито. „Тридесет години“, шепне Боби. „Тридесет години, а ти го хвана за една нощ.“',
         'Vito and Bobby are openly weeping. “Thirty years,” Bobby whispers. “Thirty years, and you caught him in one night.”'),
+      P('Докато вадиш кукичката, пръстите ти напипват нещо друго в ъгъла на устата му – стара, позеленяла месингова кукичка, обрасла в люспеста кожа. Вито я поема с треперещи ръце и я обръща към челника. На стъблото е гравирано „В.П.“',
+        'As you remove your hook, your fingers find something else in the corner of his mouth – an old, green-tarnished brass hook, half grown into the skin. Vito takes it with shaking hands and turns it to the head-torch light. Engraved on the shank: “V.P.”'),
+      P('„Моята“, прошепва той. „През ’94 го закачих. Влакното се скъса в нощта на кантара и аз… аз мислех, че Боби го е прерязал.“ Боби поклаща глава: „А аз мислех, че ти си си тръгнал, за да не делим славата.“ Двамата старци се гледат – и се разсмиват през сълзи. Тридесет години заради едно скъсано влакно.',
+        '“Mine,” he whispers. “I hooked him in ’94. The line broke the night of the weigh-in and I… I thought Bobby had cut it.” Bobby shakes his head: “And I thought you’d walked off so we wouldn’t share the glory.” The two old men look at each other – and burst out laughing through their tears. Thirty years because of one broken line.'),
       P('Съдията тича с кантара. Но Царят диша тежко. Всяка минута на сушата е изпитание за него. Какво решаваш?',
         'The judge runs over with the scales. But the King is breathing heavily. Every minute on land is hard on him. What do you decide?')
     ],
-    onEnter: [{ flag: 'kingCaught' }],
+    onEnter: [{ flag: 'kingCaught' }, { card: 'vitoHook' }],
     tip: 'release',
     choices: [
       { to: '43', label: L('Бързо претегляне пред съдията и веднага във водата', 'A quick weigh-in for the judge, then straight back'), effects: [{ flag: 'kingWeighed' }] },
@@ -779,7 +784,156 @@ export const STORY = {
     choices: [
       { to: '44', label: L('Посочи торбата в тръстиката на инспектор Стоянова', 'Point Inspector Stoyanova to the sack in the reeds'), if: { card: 'inspector' }, effects: [{ flag: 'goliathDQ' }] },
       { to: '44', label: L('Покажи на съдиите червената шапка и разкажи за мрежата', 'Show the judges the red cap and tell them about the net'), if: { card: 'goliathCap' }, effects: [{ flag: 'goliathDQ' }] },
+      { to: '44', label: L('Ники излиза пред микрофона и разказва истината', 'Niki steps up to the microphone and tells the truth'), if: { card: 'nikiPromise' }, effects: [{ flag: 'goliathDQ' }, { flag: 'nikiBrave' }] },
+      { to: '44', label: L('Разкажи на съдиите какво видя в три през нощта', 'Tell the judges what you saw at three in the morning'), if: { card: 'swapPhoto' }, effects: [{ flag: 'goliathDQ' }] },
       { to: '44', label: L('Нямаш доказателства. Мълчи и чакай резултатите.', 'You have no proof. Stay quiet and wait for the results.') }
+    ]
+  },
+  // ======================= NEW: NIKI, THE KEEPER, THE ISLAND =======================
+  45: {
+    chapter: 2,
+    title: L('Момичето с червената шапка', 'The Girl in the Red Cap'),
+    art: { time: 'dusk', parts: ['reeds', 'hero', 'niki'] },
+    text: [
+      P('По пътя покрай стената на язовира виждаш момиче на твоите години. Червена шапка с надпис „ГОЛИАТ“, спининг в ръката и замятания, от които влакното свири. Блесната пада точно до шамандурата на петдесет метра. Пак. И пак.',
+        'On the path along the dam wall you see a girl your age. A red cap with “GOLIATH” on it, a lure rod in her hand and casts that make the line whistle. Her spinner lands right next to the buoy fifty metres out. Again. And again.'),
+      P('„Ти ли си хлапето на Вито?“ – пита тя, без да се обръща. „Ники. Дядо ми казва, че Вито е мошеник.“ После ти подава спининга с крива усмивка: „Хайде. Едно замятане. Уцелиш ли шамандурата – ще ти повярвам, че не си като него.“',
+        '“You’re Vito’s kid, right?” she asks without turning round. “I’m Niki. My grandad says Vito is a cheat.” Then she hands you the rod with a crooked smile: “Go on. One cast. Hit the buoy and I’ll believe you’re not like him.”')
+    ],
+    tackle: ['rod_spin', 'lure_spinner'],
+    steps: [
+      { type: 'test', stat: 'skill', success: '46', fail: '47', label: L('Ще уцелиш ли шамандурата?', 'Can you hit the buoy?') }
+    ]
+  },
+  46: {
+    chapter: 2,
+    title: L('Точно в целта', 'Bullseye'),
+    art: { time: 'dusk', parts: ['reeds', 'hero', 'niki', 'splash'] },
+    text: [
+      P('Дзън! Блесната звънва в металната шамандура. Ники подсвирква. „Не е зле. За новак.“ Взима спининга, откачва блесната и ти я хвърля. „Задръж я. Сребърна, номер три. Костурите я обожават.“',
+        'Ding! The spinner clangs off the metal buoy. Niki whistles. “Not bad. For a beginner.” She takes the rod back, unclips the spinner and tosses it to you. “Keep it. Silver, size three. Perch love it.”'),
+      P('Докато се обръща да си върви, погледът ѝ пада върху месинговата кукичка на ключодържателя ти. Лицето ѝ се променя. „Не ходи на язовира нощем“, казва тихо. „Сериозно ти говоря.“ И изчезва в здрача.',
+        'As she turns to leave, her eyes fall on the brass hook on your key ring. Her face changes. “Don’t go to the reservoir at night,” she says quietly. “I mean it.” And she vanishes into the dusk.')
+    ],
+    onEnter: [{ item: 'nikiLure' }, { flag: 'nikiRespect' }],
+    choices: [
+      { to: '17', label: L('Тръгни си с блесната и куп въпроси', 'Leave with the spinner and a head full of questions') }
+    ]
+  },
+  47: {
+    chapter: 2,
+    title: L('В тръстиката', 'Into the Reeds'),
+    art: { time: 'dusk', parts: ['reeds', 'hero', 'niki', 'tangle'] },
+    text: [
+      P('Блесната описва грациозна дъга… и се забива право в тръстиката. Ники се смее толкова силно, че трябва да седне. После все пак нагазва с ботушите и откачва блесната си.',
+        'The spinner draws a graceful arc… and buries itself in the reeds. Niki laughs so hard she has to sit down. Then she wades in anyway and frees her lure.'),
+      P('Когато се връща, вижда месинговата кукичка на ключодържателя ти и смехът ѝ секва. „Откъде имаш това? Дядо ми пази стара снимка от ’94. На нея Вито държи точно такава кукичка. И дядо е задраскал лицето му с химикал.“',
+        'When she comes back she spots the brass hook on your key ring and her laughter stops dead. “Where did you get that? My grandad keeps an old photo from ’94. In it Vito is holding a hook just like that. And grandad has scribbled out his face with a pen.”'),
+      P('Тя не чака отговор. Но докато се отдалечава, два пъти се обръща.', 'She doesn’t wait for an answer. But as she walks away, she looks back twice.')
+    ],
+    onEnter: [{ patience: 1 }, { flag: 'nikiCurious' }],
+    choices: [
+      { to: '17', label: L('Запомни всяка дума', 'Remember every word') }
+    ]
+  },
+  48: {
+    chapter: 3,
+    title: L('Хижата на пазача', 'The Keeper’s Hut'),
+    art: { time: 'day', parts: ['hut', 'keeper', 'hero'] },
+    text: [
+      P('Над стената има килната дървена хижа с покрив от ламарина. Мислил си, че е изоставена, докато вратата не изскърцва и отвътре не излиза старец с бастун и бяло куче. Бай Сандо – пазачът на язовира. От 1971-ва.',
+        'Above the dam wall stands a crooked wooden hut with a tin roof. You thought it was abandoned, until the door creaks and an old man with a cane and a white dog steps out. Old Sando – the reservoir keeper. Since 1971.'),
+      P('Показваш му картата от бутилката. Той дълго мълчи, после изважда от един сандък дебела тетрадка с подпалени краища. „Кантарната книга от ’94. Аз записвах теглата.“ На страницата на отбор „Вито & Боби“ някой е задраскал цифрите и е написал нови – с друго мастило и чужд почерк. Последната риба е „удвоена“.',
+        'You show him the map from the bottle. He is silent for a long time, then pulls a thick notebook with scorched edges from a chest. “The weigh-in book from ’94. I wrote the weights.” On the page for team “Vito & Bobby” someone has crossed out the numbers and written new ones – in different ink and a stranger’s hand. The last fish has been “doubled”.'),
+      P('„И още нещо“, казва бай Сандо, докато те изпраща. „През 2002-ра видях Царя да скача под върбата. На устната му светеше нещо жълто. Метал. Като че ли някой вече го е закачвал.“',
+        '“And one more thing,” says Old Sando as he sees you out. “In 2002 I saw the King leap under the willow. Something yellow gleamed on his lip. Metal. As if someone had already hooked him once.”')
+    ],
+    onEnter: [{ card: 'logbook' }],
+    tip: 'weather',
+    choices: [
+      { to: '27', label: L('Снимай страницата и тичай към града', 'Photograph the page and run to town') }
+    ]
+  },
+  49: {
+    chapter: 4,
+    title: L('Островът', 'The Island'),
+    art: { time: 'storm', parts: ['rain', 'island', 'capsized'] },
+    text: [
+      P('Седмица преди маратона. Внезапен северняк гони бели гребени по язовира. От брега виждаш малка лодка близо до острова – и червена шапка. Една вълна. Втора. Лодката се преобръща.',
+        'A week before the marathon. A sudden north wind whips white crests across the reservoir. From the bank you see a small boat near the island – and a red cap. One wave. A second. The boat flips over.'),
+      P('Ники се е вкопчила в преобърнатото дъно. Вятърът я отнася към бента. Наоколо няма никой друг.',
+        'Niki is clinging to the upturned hull. The wind is pushing her towards the weir. There’s no one else around.'),
+      P('Лодката на Вито е вързана на кея, а в нея има спасителни жилетки.', 'Vito’s boat is tied at the jetty, with life jackets inside.')
+    ],
+    tip: 'safety',
+    choices: [
+      { label: L('Облечи жилетка, скочи в лодката и греби към нея (Сръчност)', 'Put on a life jacket, jump in the boat and row to her (Skill)'), test: { stat: 'skill', success: '50', fail: '51', failEffects: [{ energy: -2 }] } },
+      { to: '51', label: L('Хвърли спасителния пояс и звънни на 112', 'Throw the lifebuoy and call 112') }
+    ]
+  },
+  50: {
+    chapter: 4,
+    title: L('Обещание на брега', 'A Promise on the Shore'),
+    art: { time: 'dusk', parts: ['reeds', 'hero', 'niki', 'campfire'] },
+    text: [
+      P('Хващаш я за ръката точно преди следващата вълна. Издърпваш я в лодката, мокра, трепереща и бясна на себе си. На брега Вито я завива в якето си и пали огън, без да пита нищо.',
+        'You grab her hand just before the next wave. You haul her into the boat – soaked, shivering and furious with herself. On the bank Vito wraps her in his jacket and lights a fire without asking a thing.'),
+      P('„Дядо ме прати да разпъна торба на острова“, казва тя накрая, с поглед в пламъците. „Пак ще го направи. Като през ’94. Тогава баща ми ми е разказал – той е бил на седем и е видял всичко.“',
+        '“Grandad sent me to set up a sack by the island,” she finally says, staring into the flames. “He’s going to do it again. Like in ’94. My dad told me – he was seven and saw everything.”'),
+      P('Тя те поглежда право в очите. „Ти ми спаси живота. Когато дойде моментът, ще кажа истината. Обещавам.“',
+        'She looks you straight in the eye. “You saved my life. When the time comes, I’ll tell the truth. I promise.”')
+    ],
+    onEnter: [{ energy: -2 }, { card: 'nikiPromise' }, { flag: 'nikiFriend' }],
+    choices: [
+      { to: '31', label: L('Към маратона', 'On to the marathon') }
+    ]
+  },
+  51: {
+    chapter: 4,
+    title: L('Чужди ръце', 'Other Hands'),
+    art: { time: 'storm', parts: ['rain', 'island', 'boatWater'] },
+    text: [
+      P('Поясът пада на метри от нея. Тя го хваща. Двадесет безкрайни минути по-късно спасителна лодка с жълти светлини я изважда от водата.',
+        'The lifebuoy lands a few metres from her. She grabs it. Twenty endless minutes later a rescue boat with yellow lights pulls her out of the water.'),
+      P('На кея вече чака Гошо Голиата. Той я дърпа към джипа, без дори да те погледне. Ники се обръща веднъж и беззвучно казва: „Благодаря.“',
+        'Gosho Goliath is already waiting at the jetty. He pulls her towards his jeep without even glancing at you. Niki turns round once and silently mouths: “Thank you.”')
+    ],
+    onEnter: [{ flag: 'nikiOwes' }],
+    choices: [
+      { to: '31', label: L('Към маратона', 'On to the marathon') }
+    ]
+  },
+  52: {
+    chapter: 5,
+    title: L('Час 40: Гласове в тъмното', 'Hour 40: Voices in the Dark'),
+    art: { time: 'night', parts: ['stars', 'moon', 'tent', 'lights'] },
+    text: [
+      P('Тиха нощ. Някъде откъм сектор 1 се чуват приглушени гласове и плясък на гребла.',
+        'A still night. From somewhere near peg 1 come muffled voices and the splash of oars.'),
+      P('Шумолене в храстите – и пред палатката изниква Ники с изгасен челник. Подава ти сгънат лист: ръчно начертана карта на дъното пред сектора ти – чакълести гърбици, коренища, ямата, в която шараните спят. „Цяла зима съм мерила с маркер“, шепне тя. „В три ще местят торбата. Внимавай.“',
+        'A rustle in the bushes – and Niki appears at your tent with her head torch off. She hands you a folded sheet: a hand-drawn map of the bottom in front of your peg – gravel bars, roots, the hollow where the carp sleep. “I spent all winter plumbing it with a marker,” she whispers. “At three they’ll move the sack. Be careful.”', { flag: 'nikiFriend' }),
+      P('Сещаш се за погледа на Ники на кея. Каквото и да става там – тя знае.', 'You remember Niki’s look at the jetty. Whatever is going on over there – she knows.', { flag: 'nikiOwes' })
+    ],
+    onEnter: [{ hours: 40 }],
+    choices: [
+      { to: '36', label: L('Вземи картата на Ники и захрани по нея', 'Take Niki’s map and bait up by it'), if: { flag: 'nikiFriend' }, effects: [{ card: 'nikiMap' }] },
+      { label: L('Остани буден до три и наблюдавай сектор 1 (Търпение)', 'Stay awake until three and watch peg 1 (Patience)'), test: { stat: 'patience', success: '53', fail: '36', failEffects: [{ energy: -1 }] } },
+      { to: '36', label: L('Спи – утре е дълъг ден', 'Sleep – tomorrow is a long day'), effects: [{ energy: 2 }] }
+    ]
+  },
+  53: {
+    chapter: 5,
+    title: L('Три часа през нощта', 'Three in the Morning'),
+    art: { time: 'night', parts: ['stars', 'willow', 'boatWater', 'goliath'] },
+    text: [
+      P('Броиш звездите, щипеш се по ръката, пиеш студен чай. В 3:04 тъмна лодка без светлини се плъзга към тръстиката до сектор 1. Двама мъже вадят огромна мрежеста торба – пълна с шарани – и я връзват под водата, точно пред въдиците на „Голиат“.',
+        'You count stars, pinch your arm, drink cold tea. At 3:04 a dark boat with no lights glides towards the reeds by peg 1. Two men haul out a huge mesh sack – full of carp – and tie it underwater, right in front of Goliath’s rods.'),
+      P('Телефонът ти е на нощен режим. Снимката е зърнеста, но червената шапка и торбата се виждат ясно. Часът е изписан в ъгъла.',
+        'Your phone is in night mode. The photo is grainy, but the red cap and the sack are clearly visible. The time is printed in the corner.')
+    ],
+    onEnter: [{ card: 'swapPhoto' }, { energy: -1 }],
+    choices: [
+      { to: '36', label: L('Прибери телефона и легни за час', 'Put the phone away and lie down for an hour') }
     ]
   },
   44: {
@@ -791,6 +945,8 @@ export const STORY = {
         'The siren wails one last time. 100 hours. The bank falls silent. The chief judge climbs the podium with the results sheet.'),
       P('Инспектор Стоянова и двама полицаи вадят от тръстиката торба, пълна с шарани. В устата на рибите на „Голиат“ има оловни сачми. Точно като през ’94. Отбор „Голиат“ е дисквалифициран, а Кирчо разказва пред всички истината за онази нощ. Тълпата ръкопляска на Вито и Боби.',
         'Inspector Stoyanova and two police officers pull a sack full of carp from the reeds. Goliath’s fish have lead shot in their mouths. Just like in ’94. Team “Goliath” is disqualified, and Kircho tells everyone the truth about that night. The crowd applauds Vito and Bobby.', { flag: 'goliathDQ' }),
+      P('Пред всички Ники сваля червената шапка на дядо си и я оставя на масата на съдиите. „Аз съм Николета Генчева. И повече няма да мълча.“ Гошо Голиата пребледнява. За първи път от тридесет години някой от семейството му казва „не“.',
+        'In front of everyone Niki takes off her grandfather’s red cap and lays it on the judges’ table. “I’m Nikoleta Gencheva. And I won’t stay quiet any more.” Gosho Goliath turns pale. For the first time in thirty years someone in his own family says “no”.', { flag: 'nikiBrave' }),
       P('Гошо Голиата вдига купата за най-тежка риба и се хили. Но ти знаеш истината – и някой ден всички ще я научат.',
         'Gosho Goliath raises the heaviest-fish cup and smirks. But you know the truth – and one day everyone will.', { notFlag: 'goliathDQ' })
     ],

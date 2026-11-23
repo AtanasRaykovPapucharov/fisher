@@ -20,7 +20,7 @@ const def = computed(() => TIP_ART[props.id] || { tackle: 'hook_single' })
 <style scoped>
 .tip-art-icon {
   aspect-ratio: 16 / 9; border-radius: 12px; padding: 8px;
-  background: radial-gradient(circle at 50% 45%, #fff, #dcebe6);
+  background: var(--art-bg);
   display: grid; place-items: center;
 }
 .tip-art-icon > * { height: 100%; max-width: 140px; aspect-ratio: 1; }

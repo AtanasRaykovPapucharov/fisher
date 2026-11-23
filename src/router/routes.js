@@ -11,7 +11,8 @@ const routes = [
       { path: 'fish', name: 'fish', component: () => import('@/pages/FishGuidePage.vue') },
       { path: 'tips', name: 'tips', component: () => import('@/pages/TipsPage.vue') },
       { path: 'cards', name: 'cards', component: () => import('@/pages/CardsPage.vue') },
-      { path: 'sheet', name: 'sheet', component: () => import('@/pages/SheetPage.vue') }
+      { path: 'sheet', name: 'sheet', component: () => import('@/pages/SheetPage.vue') },
+      { path: 'profile', name: 'profile', component: () => import('@/pages/ProfilePage.vue') }
     ]
   },
   {

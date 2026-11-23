@@ -71,21 +71,22 @@ const stars = computed(() => ({ common: 1, rare: 2, epic: 3, legendary: 4 }[card
 }
 .gc-rarity { color: var(--gold); display: inline-flex; }
 .gc-art {
-  flex: 1 1 auto; min-height: 0;
+  flex: none; aspect-ratio: 16 / 11;
   margin: 6px 0;
   border-radius: 10px;
   background: radial-gradient(circle at 50% 40%, #fff 0, #e7f1ef 70%);
   display: grid; place-items: center;
-  padding: 6px;
-  > * { max-width: 120px; max-height: 120px; }
+  padding: 6px; overflow: hidden;
+  > * { height: 100% !important; width: auto !important; aspect-ratio: 1; max-width: 100%; }
 }
 .gc-name { font: 800 15px/1.15 var(--font-ui); margin: 2px 0 4px; color: var(--ink); }
-.gc-text { font: italic 12.5px/1.35 var(--font-story); color: #4a4a40; margin: 0 0 6px; }
+.gc-text { font: italic 12.5px/1.35 var(--font-story); color: #4a4a40; margin: 0 0 6px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; flex: 1 1 auto; min-height: 0; }
 .gc-bonus {
   font: 700 11.5px/1.2 var(--font-ui); color: var(--teal);
-  border-top: 1px dashed #d8ccb0; padding-top: 6px;
+  border-top: 1px dashed #d8ccb0; padding-top: 6px; margin-top: auto;
 }
 .is-compact {
+  .gc-art { aspect-ratio: 1; }
   .gc-name { font-size: 13px; }
   .gc-bonus { font-size: 10.5px; }
 }

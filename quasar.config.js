@@ -5,7 +5,7 @@ import { defineConfig } from '#q-app'
 
 export default defineConfig((ctx) => {
   return {
-    boot: ['fonts', 'i18n'],
+    boot: ['fonts', 'i18n', 'settings'],
 
     css: ['app.scss'],
 

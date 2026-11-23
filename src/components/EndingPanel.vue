@@ -46,12 +46,15 @@
 <script setup>
 import { computed, onMounted } from 'vue'
 import { useGameStore } from '@/stores/game'
+import { useProfileStore } from '@/stores/profile'
+import { confetti } from '@/composables/useFx'
 import { useTr } from '@/composables/useTr'
 import { RIVALS, TIERS, EPILOGUE } from '@/data/endings'
 import { FISH } from '@/data/fish'
 import FishArt from './FishArt.vue'
 
 const game = useGameStore()
+const profile = useProfileStore()
 const { tr, t } = useTr()
 
 const standings = computed(() => {
@@ -77,6 +80,12 @@ const compCatches = computed(() => game.state.catches.filter(c => c.comp))
 
 onMounted(() => {
   if (myPlace.value === 1) game.applyEffects([{ card: 'silverCarp' }])
+  // record the ending in the profile only once per playthrough
+  if (!game.state.flags._endingRecorded) {
+    game.state.flags._endingRecorded = true
+    profile.onEnding(tierKey.value, game.score)
+  }
+  if (['legend', 'champion', 'podium'].includes(tierKey.value)) setTimeout(() => confetti(tierKey.value === 'podium' ? 70 : 150), 400)
 })
 </script>
 
@@ -91,7 +100,7 @@ onMounted(() => {
   &.podium { background: linear-gradient(135deg, #c9875a, #f3c39a); color: #4a2a10; }
 }
 @keyframes pulse { 50% { box-shadow: 0 0 0 14px rgba(233, 180, 76, .12); } }
-.end-title { font: 800 30px/1.1 var(--font-ui); color: var(--ink); margin: 8px 0; }
+.end-title { font: 800 30px/1.1 var(--font-ui); color: var(--heading); margin: 8px 0; }
 .end-text { font: 17px/1.7 var(--font-story); text-align: left; }
 .end-score {
   display: inline-flex; flex-direction: column; padding: 12px 26px; border-radius: 18px; background: var(--ink); color: #fff; margin: 8px 0 18px;
@@ -101,7 +110,7 @@ onMounted(() => {
 .end-sub { font: 800 14px var(--font-ui); text-transform: uppercase; letter-spacing: .08em; margin: 18px 0 10px; color: var(--teal); }
 .end-table {
   list-style: none; padding: 0; margin: 0; text-align: left; display: grid; gap: 6px;
-  li { display: grid; grid-template-columns: 34px 1fr auto 20px; gap: 8px; align-items: center; background: #fffaf0; border-radius: 12px; padding: 10px 12px; font: 600 14px var(--font-ui); }
+  li { display: grid; grid-template-columns: 34px 1fr auto 20px; gap: 8px; align-items: center; background: var(--surface-2); border-radius: 12px; padding: 10px 12px; font: 600 14px var(--font-ui); }
   .pos { font: 800 16px var(--font-ui); color: var(--teal); }
   .kg { font-weight: 800; }
   .me { background: var(--gold); color: #2a1a00; .pos { color: #2a1a00; } }
@@ -109,7 +118,7 @@ onMounted(() => {
   .cup { color: var(--sun); }
 }
 .end-fish-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
-.end-fish { background: #fffaf0; border-radius: 12px; padding: 6px; opacity: .7; b { display: block; font: 800 15px var(--font-ui); } small { font: 600 11px var(--font-ui); } &.counts { opacity: 1; box-shadow: inset 0 0 0 2px #2e8b57; } }
+.end-fish { background: var(--surface-2); border-radius: 12px; padding: 6px; opacity: .7; b { display: block; font: 800 15px var(--font-ui); } small { font: 600 11px var(--font-ui); } &.counts { opacity: 1; box-shadow: inset 0 0 0 2px #2e8b57; } }
 .end-epilogue { text-align: left; margin-top: 18px; p { font: italic 16px/1.7 var(--font-story); } }
 .end-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
 </style>

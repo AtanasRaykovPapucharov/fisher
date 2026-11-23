@@ -57,16 +57,16 @@ const weightText = id => {
 <style lang="scss" scoped>
 .fish-page { padding-bottom: 40px; }
 .fish-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
-.fish-card { background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 2px 0 rgba(11, 42, 58, .07); display: flex; flex-direction: column; }
+.fish-card { background: var(--surface); border-radius: 22px; overflow: hidden; box-shadow: 0 2px 0 rgba(11, 42, 58, .07); display: flex; flex-direction: column; }
 .fc-art { background: linear-gradient(180deg, #cfe9e6 0%, #8fc6c3 100%); padding: 12px 18px; position: relative; }
 .fc-art::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: repeating-radial-gradient(circle at 10px -6px, transparent 0 10px, rgba(255, 255, 255, .25) 10px 11px); }
-.fc-body { padding: 14px 16px 16px; h2 { margin: 0; font: 800 20px var(--font-ui); color: var(--ink); } p { font: 15px/1.55 var(--font-story); color: #2c3a3f; margin: 8px 0; } }
+.fc-body { padding: 14px 16px 16px; h2 { margin: 0; font: 800 20px var(--font-ui); color: var(--heading); } p { font: 15px/1.55 var(--font-story); color: var(--text); margin: 8px 0; } }
 .fc-head { display: flex; align-items: center; justify-content: space-between; }
 .fc-cup { color: var(--sun); font-size: 22px; }
-.fc-latin { font: italic 13px var(--font-story); color: #6a7a7f; }
+.fc-latin { font: italic 13px var(--font-story); color: var(--muted); }
 .fc-facts { margin: 8px 0; display: grid; gap: 6px; div { display: grid; grid-template-columns: 96px 1fr; gap: 8px; } dt { font: 800 12px var(--font-ui); color: var(--teal); display: flex; gap: 4px; align-items: center; } dd { margin: 0; font: 600 13.5px var(--font-ui); } }
 .fc-stats { display: grid; gap: 6px; margin-top: 8px; }
-.fc-stat { display: grid; grid-template-columns: 96px 1fr 24px; align-items: center; gap: 8px; span { font: 700 12px var(--font-ui); color: #4a5a60; } b { font: 800 14px var(--font-ui); text-align: right; } }
+.fc-stat { display: grid; grid-template-columns: 96px 1fr 24px; align-items: center; gap: 8px; span { font: 700 12px var(--font-ui); color: var(--muted); } b { font: 800 14px var(--font-ui); text-align: right; } }
 .secret .fc-art { background: linear-gradient(180deg, #1d3542, #0b2a3a); }
 .secret .fc-body { background: #0f2633; color: #a9c3c8; flex: 1; h2 { color: var(--gold); } p { color: #a9c3c8; } }
 .legendary { box-shadow: 0 0 0 3px var(--gold), 0 10px 26px rgba(233, 180, 76, .3); }

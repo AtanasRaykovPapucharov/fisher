@@ -74,19 +74,19 @@ function jump (id) {
 .toc { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 14px; scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
 .toc-chip {
   flex: none; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
-  background: #fff; color: var(--ink); border-radius: 99px; padding: 8px 12px; font: 700 13px var(--font-ui);
-  box-shadow: inset 0 0 0 1px rgba(11, 42, 58, .1);
+  background: var(--surface); color: var(--heading); border-radius: 99px; padding: 8px 12px; font: 700 13px var(--font-ui);
+  box-shadow: inset 0 0 0 1px var(--border);
 }
 .rule-card {
-  background: #fff; border-radius: 22px; padding: 18px 18px 8px; margin-bottom: 14px; scroll-margin-top: 16px;
+  background: var(--surface); border-radius: 22px; padding: 18px 18px 8px; margin-bottom: 14px; scroll-margin-top: 16px;
   box-shadow: 0 2px 0 rgba(11, 42, 58, .06);
-  p { font: 17px/1.7 var(--font-story); color: #24343a; }
+  p { font: 17px/1.7 var(--font-story); color: var(--text); }
 }
-.rule-head { display: flex; align-items: center; gap: 10px; h2 { margin: 0; font: 800 20px/1.2 var(--font-ui); color: var(--ink); } }
+.rule-head { display: flex; align-items: center; gap: 10px; h2 { margin: 0; font: 800 20px/1.2 var(--font-ui); color: var(--heading); } }
 .rule-num { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--gold); display: grid; place-items: center; font: 800 14px var(--font-ui); flex: none; }
 .rule-icon { color: var(--teal); }
 .rule-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 14px; }
-.rule-stat { background: var(--paper); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; b { font: 800 15px var(--font-ui); } span { font: 600 12.5px/1.35 var(--font-ui); color: #4a5a60; } }
+.rule-stat { background: var(--surface-3); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; b { font: 800 15px var(--font-ui); } span { font: 600 12.5px/1.35 var(--font-ui); color: var(--muted); } }
 .rule-example { display: flex; align-items: center; gap: 16px; margin: 4px 0 14px; padding: 14px; }
 .col-example { flex-direction: column; align-items: stretch; gap: 6px; }
 .ex-line { font: 700 14px var(--font-ui); b { color: var(--gold); font-size: 18px; } }
