@@ -11,7 +11,7 @@ export const TIPS = {
     group: 'basics', art: 'depth',
     title: { bg: 'Измери дълбочината', en: 'Plumb the depth' },
     text: {
-      bg: 'Закачи тежест (сонда) на кукичката и я пусни. Ако плувката потъне – водата е по-дълбока от настройката; ако легне – по-плитка. Мести плувката, докато върхът ѝ стърчи точно над водата. Така стръвта ти лежи на дъното, там където хранят рибите.',
+      bg: 'Закачи тежест (сонда) на кукичката и я пусни. Ако плувката потъне – водата е по-дълбока от настройката; ако легне – по-плитка. Мести плувката, докато върхът ѝ стърчи точно над водата. Така стръвта ти лежи на дъното, там, където се хранят рибите.',
       en: 'Clip a plummet onto the hook and drop it in. If the float sinks – the water is deeper than your setting; if it lies flat – shallower. Move the float until its tip just shows. Now your bait sits right on the bottom where the fish feed.'
     }
   },
@@ -60,14 +60,14 @@ export const TIPS = {
     title: { bg: 'Захранвай умно', en: 'Feed smart' },
     text: {
       bg: 'Малко и често е по-добре от много наведнъж. Целта е рибата да остане на твоето място, но да е гладна за стръвта ти. Използвай клипса на шпулата, за да хвърляш винаги на една и съща точка.',
-      en: 'Little and often beats a lot at once. You want fish to stay in your swim, but still hungry for your hookbait. Use the line clip so every cast lands on the same spot.'
+      en: 'Little and often beats a lot at once. You want fish to stay in your swim, but stay hungry for your hookbait. Use the line clip so every cast lands on the same spot.'
     }
   },
   reading: {
     group: 'nature', art: 'reading',
     title: { bg: 'Как да „четеш“ водата', en: 'How to read the water' },
     text: {
-      bg: 'Търси граници: край тръстика, под надвиснали клони, около потопени дървета, там където плитчината пада в дълбокото. Мехурчета и мътни петна издават хранещи се шарани. Вятърът носи храна към отсрещния бряг – рибата често го следва.',
+      bg: 'Търси граници: край тръстика, под надвиснали клони, около потопени дървета, там, където плитчината пропада в дълбокото. Мехурчета и мътни петна издават хранещи се шарани. Вятърът носи храна към отсрещния бряг – рибата често го следва.',
       en: 'Look for edges: reed lines, overhanging branches, sunken trees, the drop from shallow to deep. Bubbles and cloudy patches give away feeding carp. Wind pushes food to the far bank – and fish often follow it.'
     }
   },

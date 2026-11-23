@@ -3,11 +3,11 @@
     <!-- identity card -->
     <section class="id-card">
       <div class="id-bg" aria-hidden="true"><SceneArt :art="{ time: isDark ? 'night' : 'dawn', parts: isDark ? ['stars', 'moon', 'reeds'] : ['mist', 'reeds', 'float'] }" :rounded="false" :vignette="false" /></div>
-      <button type="button" class="id-avatar" :aria-label="t('profile.avatar')" @click="pickOpen = !pickOpen">
-        <AvatarImg :id="profile.p.avatar" size="96px" />
+      <button type="button" class="id-avatar" :aria-label="t('avatar.title')" @click="builderOpen = true">
+        <UserAvatar :size="96" />
         <span class="id-edit"><q-icon name="edit" size="14px" /></span>
       </button>
-      <q-input v-model="profile.p.name" dense borderless :placeholder="t('profile.namePlaceholder')" maxlength="20" class="id-name" input-class="text-center" />
+      <NameField :auto-edit="$route.query.edit === 'name'" />
       <div class="id-rank"><q-icon name="military_tech" /> {{ tr(profile.rank.name) }}</div>
       <div class="id-progress">
         <q-linear-progress :value="profile.unlockedCount / ACHIEVEMENT_ORDER.length" rounded size="8px" color="accent" track-color="blue-grey-8" />
@@ -15,14 +15,8 @@
       </div>
     </section>
 
-    <q-slide-transition>
-      <div v-show="pickOpen" class="avatar-grid" role="radiogroup" :aria-label="t('profile.avatar')">
-        <button v-for="id in AVATAR_IDS" :key="id" type="button" role="radio" :aria-checked="profile.p.avatar === id"
-          class="avatar-opt" :class="{ active: profile.p.avatar === id }" @click="choose(id)">
-          <AvatarImg :id="id" size="100%" />
-        </button>
-      </div>
-    </q-slide-transition>
+    <q-btn flat rounded no-caps dense color="accent" icon="face" :label="t('avatar.title')" class="edit-face" @click="builderOpen = true" />
+    <AvatarBuilder v-model="builderOpen" />
 
     <!-- statistics -->
     <section class="block">
@@ -79,7 +73,6 @@
         <div class="set-label"><q-icon name="contrast" /> {{ t('profile.theme') }}</div>
         <q-btn-toggle v-model="profile.p.theme" no-caps rounded unelevated spread class="seg" toggle-color="secondary" toggle-text-color="white"
           :options="[
-            { value: 'auto', icon: 'brightness_auto', label: t('profile.themeAuto') },
             { value: 'light', icon: 'light_mode', label: t('profile.themeLight') },
             { value: 'dark', icon: 'dark_mode', label: t('profile.themeDark') }
           ]" />
@@ -105,6 +98,8 @@
         </q-item-section>
         <q-item-section side><q-toggle v-model="profile.p.motion" color="accent" /></q-item-section>
       </q-item>
+
+      <SoundControl inline />
 
       <q-item v-if="canVibrate" tag="label" class="set-switch">
         <q-item-section avatar><q-icon name="vibration" /></q-item-section>
@@ -138,8 +133,10 @@ import { useTr } from '@/composables/useTr'
 import { ACHIEVEMENTS, ACHIEVEMENT_ORDER, ENDING_ORDER } from '@/data/achievements'
 import { TIERS } from '@/data/endings'
 import { FISH } from '@/data/fish'
-import { AVATAR_IDS } from '@/art/avatarArt'
-import AvatarImg from '@/components/AvatarImg.vue'
+import UserAvatar from '@/components/UserAvatar.vue'
+import AvatarBuilder from '@/components/AvatarBuilder.vue'
+import NameField from '@/components/NameField.vue'
+import SoundControl from '@/components/SoundControl.vue'
 import SceneArt from '@/components/SceneArt.vue'
 import FishArt from '@/components/FishArt.vue'
 import LangSwitch from '@/components/LangSwitch.vue'
@@ -151,14 +148,9 @@ const { tr, t } = useTr()
 
 const s = computed(() => profile.p.stats)
 const isDark = computed(() => $q.dark.isActive)
-const pickOpen = ref(false)
+const builderOpen = ref(false)
 const canVibrate = typeof navigator !== 'undefined' && 'vibrate' in navigator
 
-function choose (id) {
-  profile.p.avatar = id
-  profile.vibrate(15)
-  pickOpen.value = false
-}
 
 // PWA install prompt (captured in boot/settings.js)
 const installable = ref(!!window.__ribaryaInstall)
@@ -208,16 +200,9 @@ function reset () {
   &:focus-visible { outline: 3px solid #fff; outline-offset: 8px; }
 }
 .id-edit { position: absolute; right: -2px; bottom: -2px; width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: var(--ink); display: grid; place-items: center; }
-.id-name { max-width: 280px; margin: 10px auto 0; :deep(input) { color: #fff; font: 800 24px var(--font-ui); } :deep(input::placeholder) { color: rgba(255, 255, 255, .5); } }
 .id-rank { display: inline-flex; align-items: center; gap: 6px; font: 800 13px var(--font-ui); color: var(--gold); text-transform: uppercase; letter-spacing: .08em; }
 .id-progress { max-width: 260px; margin: 10px auto 0; small { display: block; margin-top: 4px; opacity: .7; font: 700 12px var(--font-ui); } }
-.avatar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 14px 6px 4px; }
-.avatar-opt {
-  all: unset; cursor: pointer; aspect-ratio: 1; border-radius: 50%; transition: transform .15s;
-  box-shadow: 0 0 0 3px transparent;
-  &.active { box-shadow: 0 0 0 3px var(--gold); transform: scale(1.06); }
-  &:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
-}
+.edit-face { display: flex; margin: 10px auto 0; font-weight: 800; }
 .block {
   background: var(--surface); border-radius: 22px; padding: 16px; margin-top: 14px; box-shadow: 0 2px 0 var(--shadow);
   h2 { margin: 0 0 12px; font: 800 14px var(--font-ui); text-transform: uppercase; letter-spacing: .08em; color: var(--teal); display: flex; align-items: baseline; gap: 6px; small { color: var(--muted); font-size: 12px; } }

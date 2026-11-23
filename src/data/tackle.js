@@ -19,7 +19,7 @@ export const TACKLE = [
     name: { bg: 'Телескопична въдица', en: 'Telescopic rod' },
     spec: { bg: 'Дължина 3–6 м · акция бърза/средна', en: 'Length 3–6 m · fast/medium action' },
     desc: {
-      bg: 'Сгъва се като антена в къс калъф – идеална първа въдица за плувка. Леко бърка, лесно се носи с колело или в раница.',
+      bg: 'Сгъва се като антена в къс калъф – идеална първа въдица за плувка. Лека е и лесно се носи с колело или в раница.',
       en: 'Collapses like an antenna into a short tube – the perfect first rod for float fishing. Light, easy to carry by bike or in a backpack.'
     },
     tips: {
@@ -49,7 +49,7 @@ export const TACKLE = [
       en: 'A powerful yet forgiving rod with wide rings. It casts heavy leads far and cushions the wild runs of big carp.'
     },
     tips: {
-      bg: ['Тест кривата (lb) показва колко сила огъва въдицата на 90°.', 'При борба дръж въдицата високо и встрани – огъването работи за теб.'],
+      bg: ['Тестовата крива (lb) показва каква сила огъва въдицата на 90°.', 'При борба дръж въдицата високо и встрани – огъването работи за теб.'],
       en: ['The test curve (lb) is the weight that bends the rod to 90°.', 'Keep the rod high and to the side when fighting – the bend works for you.']
     }
   },
@@ -116,7 +116,7 @@ export const TACKLE = [
       en: 'The classic. It stretches slightly and acts as a shock absorber on sudden runs. Cheap and easy to knot.'
     },
     tips: {
-      bg: ['Сменяй го всеки сезон – слънцето го прави крехко.', 'Навлажни възела преди да го стегнеш – триенето го изгаря.'],
+      bg: ['Сменяй го всеки сезон – слънцето го прави крехко.', 'Навлажни възела, преди да го стегнеш – триенето го изгаря.'],
       en: ['Replace it every season – sunlight makes it brittle.', 'Wet the knot before tightening – friction burns it.']
     }
   },
@@ -125,7 +125,7 @@ export const TACKLE = [
     name: { bg: 'Плетено влакно', en: 'Braided line' },
     spec: { bg: '0,08–0,20 мм · почти без разтегливост', en: '0.08–0.20 mm · almost zero stretch' },
     desc: {
-      bg: 'Изплетено от много тънки нишки – тънко и изключително здраво. Предава всяко докосване, затова е любимо на спининг риболова.',
+      bg: 'Изплетено от много тънки нишки – тънко и изключително здраво. Предава всяко докосване, затова е любимо на спининг рибарите.',
       en: 'Woven from many thin fibres – thin and incredibly strong. It transmits every touch, so lure anglers love it.'
     },
     tips: {
@@ -182,7 +182,7 @@ export const TACKLE = [
       en: 'A wide bend and strong wire. Used with a “hair” – the bait hangs on a thin strand behind the hook, so the bare hook sets itself.'
     },
     tips: {
-      bg: ['Монтажът „косъм“ е изобретен през 80-те и променя шаранджийството завинаги.', 'Тежко олово + косъм = самозасичане.'],
+      bg: ['Монтажът „косъм“ е изобретен през 80-те и промени шаранджийството завинаги.', 'Тежко олово + косъм = самозасичане.'],
       en: ['The hair rig was invented in the 1980s and changed carp fishing forever.', 'Heavy lead + hair rig = self-hooking.']
     }
   },
@@ -195,7 +195,7 @@ export const TACKLE = [
       en: 'Three hooks on one shank – for predators that strike fast. Unhook carefully.'
     },
     tips: {
-      bg: ['Винаги вади с форцепс, никога с пръсти.', 'За пуснат улов можеш да смениш тройката с единична кукичка.'],
+      bg: ['Винаги вади с форцепс, никога с пръсти.', 'При риболов „хвани и пусни“ можеш да смениш тройната кукичка с единична.'],
       en: ['Always unhook with forceps, never your fingers.', 'For catch-and-release you can swap the treble for a single hook.']
     }
   },
@@ -218,7 +218,7 @@ export const TACKLE = [
     name: { bg: 'Плъзгаща тежест „маслинка“', en: 'Sliding olive lead' },
     spec: { bg: 'С отвор по средата · 5–40 г', en: 'Hollow centre · 5–40 g' },
     desc: {
-      bg: 'Влакното минава през нея, така че рибата тегли стръвта без да усеща тежестта. Спира се със стопер или мънисто.',
+      bg: 'Влакното минава през нея, така че рибата тегли стръвта, без да усеща тежестта. Спира се със стопер или мънисто.',
       en: 'The line runs through it, so the fish pulls the bait without feeling the weight. Stop it with a bead or stopper.'
     },
     tips: {
@@ -231,12 +231,12 @@ export const TACKLE = [
     name: { bg: 'Олово „круша“', en: 'Pear / distance lead' },
     spec: { bg: '60–120 г · аеродинамична форма', en: '60–120 g · aerodynamic shape' },
     desc: {
-      bg: 'Тежкото олово на шаранджията. Лети далеч и стабилно, а при вдигане на рибата я самозасича.',
+      bg: 'Тежкото олово на шаранджията. Лети далеч и стабилно, а когато рибата вземе стръвта, помага на кукичката да се забие сама.',
       en: 'The carp angler’s heavy lead. It flies far and steady, and helps the hook set itself when a fish picks up the bait.'
     },
     tips: {
       bg: ['Използвай безопасна клипса – при скъсване оловото пада и рибата не влачи тежест.', 'По-тежко олово = по-сигурно самозасичане.'],
-      en: ['Use a safety lead clip – if the line snaps the lead drops off so no fish tows it around.', 'Heavier lead = more reliable self-hooking.']
+      en: ['Use a safety lead clip – if the line snaps, the lead drops off, so no fish has to tow it around.', 'Heavier lead = more reliable self-hooking.']
     }
   },
   {
@@ -275,7 +275,7 @@ export const TACKLE = [
       en: 'A long float fixed only at its base. Casts far and stays steady in wind on still water.'
     },
     tips: {
-      bg: ['Потопи върха на влакното под водата, за да не те дърпа вятърът.', 'Ярък връх (оранжев/жълт) се вижда най-добре срещу светлото небе.'],
+      bg: ['Потопи влакното под водата, за да не го дърпа вятърът.', 'Ярък връх (оранжев/жълт) се вижда най-добре срещу светлото небе.'],
       en: ['Sink the line below the surface so the wind can’t drag it.', 'A bright tip (orange/yellow) shows best against a bright sky.']
     }
   },
@@ -310,7 +310,7 @@ export const TACKLE = [
     name: { bg: 'Топче (бобър)', en: 'Bobber' },
     spec: { bg: 'Кръгла пластмасова плувка с щипка', en: 'Round plastic float with a clip' },
     desc: {
-      bg: 'Най-простата плувка – щипваш я на влакното и си готов. Чудесна за деца и за риболов на кратко разстояние.',
+      bg: 'Най-простата плувка – щипваш я на влакното и можеш да ловиш. Чудесна за деца и за риболов на кратко разстояние.',
       en: 'The simplest float – clip it on the line and you’re fishing. Great for kids and close-range fishing.'
     },
     tips: {
@@ -328,7 +328,7 @@ export const TACKLE = [
       en: 'The metal blade spins around a wire, creating flashes and vibration. Irresistible to perch and trout.'
     },
     tips: {
-      bg: ['Навивай бавно, колкото листото още да се върти.', 'Сребристо при слънце, златисто при облачно.'],
+      bg: ['Навивай толкова бавно, че листото едва да продължава да се върти.', 'Сребристо при слънце, златисто при облачно.'],
       en: ['Retrieve just fast enough for the blade to keep spinning.', 'Silver in sunshine, gold on cloudy days.']
     }
   },
@@ -363,7 +363,7 @@ export const TACKLE = [
     name: { bg: 'Силиконова примамка', en: 'Soft plastic' },
     spec: { bg: 'Туистер / виброопашка на джиг глава', en: 'Twister / paddle tail on a jig head' },
     desc: {
-      bg: 'Мека примамка, която опашката кара да вибрира. Води се по дъното на подскоци – любимо на бялата риба.',
+      bg: 'Мека примамка, която опашката кара да вибрира. Води се по дъното на подскоци – любима на бялата риба.',
       en: 'A soft lure whose tail vibrates. Bounced along the bottom – a zander favourite.'
     },
     tips: {
@@ -377,11 +377,11 @@ export const TACKLE = [
     name: { bg: 'Червей', en: 'Worm' },
     spec: { bg: 'Торен / дъждовен червей', en: 'Brandling / earthworm' },
     desc: {
-      bg: 'Универсалната стръв – кълве почти всичко. Мирише и се движи, а това привлича рибата отдалеч.',
+      bg: 'Универсалната стръв – на нея кълве почти всичко. Мирише и се движи, а това привлича рибата отдалеч.',
       en: 'The universal bait – almost everything bites on it. It smells and wriggles, drawing fish from afar.'
     },
     tips: {
-      bg: ['Съхранявай ги на хладно във влажна пръст.', 'Не забождай целия червей – оставен краят да мърда.'],
+      bg: ['Съхранявай ги на хладно във влажна пръст.', 'Не забождай целия червей – остави края да мърда.'],
       en: ['Keep them cool in damp soil.', 'Don’t thread the whole worm – leave an end free to wriggle.']
     }
   },
@@ -420,7 +420,7 @@ export const TACKLE = [
       en: 'Balls of flours, eggs and flavours, boiled hard. Small fish can’t eat them – they stay for the big carp.'
     },
     tips: {
-      bg: ['Плаващо бойли (поп-ъп) стои над тинята – виждат го по-лесно.', 'Захранвай с малко бойли около стръвта.'],
+      bg: ['Плаващото бойли (поп-ъп) стои над тинята – рибите го виждат по-лесно.', 'Захранвай с малко бойли около стръвта.'],
       en: ['A floating pop-up sits above the silt where it’s easy to see.', 'Scatter a few freebies around your hookbait.']
     }
   },
@@ -469,7 +469,7 @@ export const TACKLE = [
     name: { bg: 'Кеп', en: 'Landing net' },
     spec: { bg: 'Глава 60–100 см · дълга дръжка', en: '60–100 cm head · long handle' },
     desc: {
-      bg: 'Без кеп голямата риба често се откача точно до брега. Подкарай рибата над потопения кеп – не гони рибата с него.',
+      bg: 'Без кеп голямата риба често се откача точно до брега. Подкарай рибата над потопения кеп – не я гони с него.',
       en: 'Without a net, big fish often escape right at the bank. Draw the fish over the sunken net – never chase it.'
     },
     tips: {
@@ -486,7 +486,7 @@ export const TACKLE = [
       en: 'A fish should never lie on grass or stones. The mat protects it while you unhook and photograph it.'
     },
     tips: {
-      bg: ['Намокри дюшека преди да сложиш рибата.', 'Снимай коленичил – ако рибата се изплъзне, пада от малко.'],
+      bg: ['Намокри дюшека, преди да сложиш рибата.', 'Снимай на колене – ако рибата се изплъзне, пада от ниско.'],
       en: ['Wet the mat before laying the fish on it.', 'Take photos kneeling – if it slips, it doesn’t fall far.']
     }
   },
@@ -525,7 +525,7 @@ export const TACKLE = [
       en: 'They remove hooks fast without hurting the fish – or your fingers. The disgorger is for deeply swallowed hooks.'
     },
     tips: {
-      bg: ['Дръж ги закачени на якето – винаги под ръка.', 'Мокри ръце при пипане на рибата – пазиш слузта ѝ.'],
+      bg: ['Дръж ги закачени на якето – винаги под ръка.', 'Намокри ръцете си, преди да пипнеш рибата – така пазиш слузта ѝ.'],
       en: ['Clip them to your jacket – always within reach.', 'Wet your hands before touching a fish to protect its slime coat.']
     }
   },

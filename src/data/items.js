@@ -68,7 +68,7 @@ export const ITEMS = {
     name: { bg: 'Челник', en: 'Head torch' },
     text: { bg: 'С червена светлина.', en: 'With red-light mode.' },
     bonus: { protect: ['darkness', 'mosquito'] },
-    bonusText: { bg: 'Пази от „Безлунна нощ“', en: 'Protects from “Moonless night”' }
+    bonusText: { bg: 'Пази от „Безлунна нощ“', en: 'Protects from “Moonless Night”' }
   },
   bivvy: {
     tackle: 'acc_bivvy', icon: 'holiday_village', price: 8,

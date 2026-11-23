@@ -40,6 +40,7 @@ import { ref, computed } from 'vue'
 import { useGameStore } from '@/stores/game'
 import { useTr } from '@/composables/useTr'
 import DicePair from './DicePair.vue'
+import { sound } from '@/composables/useSound'
 
 const props = defineProps({
   stat: { type: String, required: true },
@@ -62,10 +63,12 @@ const root = ref(null)
 
 function doRoll () {
   rolling.value = true
+  sound('dice')
   const r = game.rollTest(props.stat, props.mod)
   setTimeout(() => {
     result.value = r
     rolling.value = false
+    sound(r.success ? 'success' : 'fail')
     setTimeout(() => root.value?.querySelector('.gp-actions')?.scrollIntoView({ behavior: 'smooth', block: 'end' }), 60)
   }, 900)
 }

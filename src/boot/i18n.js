@@ -6,11 +6,10 @@ import messages from '@/i18n'
 export const LOCALE_KEY = 'ribarya-locale'
 export const SUPPORTED = ['bg', 'en']
 
+// Bulgarian is the default; English only when the player has chosen it
 function detectLocale () {
   const saved = LocalStorage.getItem(LOCALE_KEY)
-  if (SUPPORTED.includes(saved)) return saved
-  const nav = (typeof navigator !== 'undefined' && navigator.language) || 'bg'
-  return nav.toLowerCase().startsWith('bg') ? 'bg' : 'en'
+  return SUPPORTED.includes(saved) ? saved : 'bg'
 }
 
 export const i18n = createI18n({

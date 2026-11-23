@@ -48,6 +48,7 @@ import { computed, onMounted } from 'vue'
 import { useGameStore } from '@/stores/game'
 import { useProfileStore } from '@/stores/profile'
 import { confetti } from '@/composables/useFx'
+import { sound } from '@/composables/useSound'
 import { useTr } from '@/composables/useTr'
 import { RIVALS, TIERS, EPILOGUE } from '@/data/endings'
 import { FISH } from '@/data/fish'
@@ -85,6 +86,7 @@ onMounted(() => {
     game.state.flags._endingRecorded = true
     profile.onEnding(tierKey.value, game.score)
   }
+  if (['legend', 'champion', 'podium'].includes(tierKey.value)) setTimeout(() => sound('fanfare'), 300)
   if (['legend', 'champion', 'podium'].includes(tierKey.value)) setTimeout(() => confetti(tierKey.value === 'podium' ? 70 : 150), 400)
 })
 </script>

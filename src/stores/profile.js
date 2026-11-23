@@ -5,18 +5,26 @@ import { ACHIEVEMENTS, RANKS } from '@/data/achievements'
 import { FISH } from '@/data/fish'
 import { CARD_ORDER } from '@/data/cards'
 import { i18n } from '@/boot/i18n'
+import { sanitizeAvatar, seededConfig } from '@/art/avatar'
+import { configureSound, sound } from '@/composables/useSound'
 
 const KEY = 'ribarya-profile-v1'
+
+// first visit: start from the device preference, afterwards it's the user's choice
+function systemTheme () {
+  return typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
 
 function fresh () {
   return {
     version: 1,
     name: '',
-    avatar: 'a1',
-    theme: 'auto', // auto | light | dark
+    avatar: null, // { kind: 'built', config } | { kind: 'image', src } – see src/art/avatar.js
+    theme: systemTheme(), // light | dark
     textSize: 'm', // s | m | l | xl
     motion: true,
     haptics: true,
+    sound: { muted: false, volume: 0.5 },
     stats: { started: 0, finished: 0, fish: 0, biggest: null, bestScore: 0, kings: 0 },
     endings: [],
     achievements: {}
@@ -25,8 +33,45 @@ function fresh () {
 
 export const useProfileStore = defineStore('profile', () => {
   const saved = LocalStorage.getItem(KEY)
-  const p = reactive(saved?.version === 1 ? { ...fresh(), ...saved, stats: { ...fresh().stats, ...saved.stats } } : fresh())
+  const p = reactive(saved?.version === 1
+    ? { ...fresh(), ...saved, stats: { ...fresh().stats, ...saved.stats }, sound: { ...fresh().sound, ...saved.sound } }
+    : fresh())
+  // migrate older saves: 'auto' theme and preset avatar ids ('a1'…)
+  if (!['light', 'dark'].includes(p.theme)) p.theme = systemTheme()
+  if (p.avatar !== null && typeof p.avatar !== 'object') p.avatar = null
   watch(p, v => LocalStorage.set(KEY, v), { deep: true })
+
+  // ---------- sound ----------
+  watch(() => [p.sound.muted, p.sound.volume], () => configureSound(p.sound), { immediate: true })
+  function toggleMute () {
+    p.sound.muted = !p.sound.muted
+    configureSound(p.sound) // apply now, so the confirmation tap is heard
+    if (!p.sound.muted) sound('tap')
+  }
+  function setVolume (v) {
+    p.sound.volume = Math.min(1, Math.max(0, v))
+    if (p.sound.volume > 0) p.sound.muted = false
+    configureSound(p.sound)
+  }
+  /** cleans and stores the angler's name (shared by the profile and new games) */
+  function setName (name) {
+    p.name = String(name ?? '').replace(/\s+/g, ' ').trim().slice(0, 20)
+    return p.name
+  }
+
+  /** the seed for the default face: the angler's name */
+  const avatarSeed = computed(() => p.name || 'ribarya')
+  /** always a valid avatar (built from the name when none is saved) */
+  const avatar = computed(() => sanitizeAvatar(p.avatar, avatarSeed.value) ?? { kind: 'built', config: seededConfig(avatarSeed.value) })
+
+  /** saves a cleaned avatar; false when it can't be trusted (e.g. a broken image) */
+  function setAvatar (draft) {
+    const clean = sanitizeAvatar(draft, avatarSeed.value)
+    if (!clean) return false
+    p.avatar = clean
+    unlock('new_face')
+    return true
+  }
 
   const unlockedCount = computed(() => Object.keys(p.achievements).length)
   const rank = computed(() => [...RANKS].reverse().find(r => unlockedCount.value >= r.min))
@@ -34,7 +79,7 @@ export const useProfileStore = defineStore('profile', () => {
   // ---------- settings ----------
   function apply () {
     if (typeof document === 'undefined') return
-    Dark.set(p.theme === 'auto' ? 'auto' : p.theme === 'dark')
+    Dark.set(p.theme === 'dark')
     const b = document.body.classList
     b.remove('text-s', 'text-l', 'text-xl')
     if (p.textSize !== 'm') b.add(`text-${p.textSize}`)
@@ -58,6 +103,7 @@ export const useProfileStore = defineStore('profile', () => {
   function unlock (id) {
     if (!ACHIEVEMENTS[id] || p.achievements[id]) return
     p.achievements[id] = Date.now()
+    sound('fanfare')
     const a = ACHIEVEMENTS[id]
     const loc = i18n.global.locale.value
     vibrate([30, 40, 30])
@@ -75,7 +121,7 @@ export const useProfileStore = defineStore('profile', () => {
   // ---------- hooks called by the game store ----------
   function onNewGame (name) {
     p.stats.started++
-    if (!p.name && name) p.name = name
+    if (name) setName(name)
   }
 
   function onCatch (fishId, weight, { netless = false } = {}) {
@@ -112,5 +158,9 @@ export const useProfileStore = defineStore('profile', () => {
     Object.assign(p, fresh())
   }
 
-  return { p, rank, unlockedCount, apply, vibrate, unlock, onNewGame, onCatch, onFlag, onCard, onEnding, resetAll }
+  function toggleTheme () {
+    p.theme = p.theme === 'dark' ? 'light' : 'dark'
+  }
+
+  return { p, rank, avatar, avatarSeed, setAvatar, toggleTheme, toggleMute, setVolume, setName, unlockedCount, apply, vibrate, unlock, onNewGame, onCatch, onFlag, onCard, onEnding, resetAll }
 })

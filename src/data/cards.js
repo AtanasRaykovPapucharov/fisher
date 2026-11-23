@@ -65,7 +65,7 @@ export const CARDS = {
     name: { bg: 'Възелът Паломар', en: 'The Palomar Knot' },
     text: {
       bg: 'Прекарай двойно влакно през ухото, направи прост възел и прехвърли примката през кукичката. Един от най-здравите възли.',
-      en: 'Double the line through the eye, tie an overhand, pass the loop over the hook. One of the strongest knots.'
+      en: 'Double the line through the eye, tie an overhand knot, pass the loop over the hook. One of the strongest knots.'
     },
     bonus: { fight: 1 },
     bonusText: { bg: '+1 във всеки бой с риба', en: '+1 in every fish fight' }
@@ -78,17 +78,17 @@ export const CARDS = {
       en: 'A hundred casts a day at a bucket in the yard. Now you hit a bottle cap at 40 metres.'
     },
     bonus: { test: { skill: 1 }, tension: 1 },
-    bonusText: { bg: '+1 на Сръчност и +1 влакно', en: '+1 Skill tests, +1 tension' }
+    bonusText: { bg: '+1 на Сръчност и +1 влакно', en: '+1 to Skill tests, +1 line tension' }
   },
   nightOwl: {
     type: 'skill', rarity: 'rare', art: 'owl',
     name: { bg: 'Нощна сова', en: 'Night Owl' },
     text: {
-      bg: 'Научи се да слушаш тишината. Вече различаваш плясък на шаран от скок на жаба.',
+      bg: 'Научил си се да слушаш тишината. Вече различаваш плясък на шаран от скок на жаба.',
       en: 'You learned to listen to silence. You can tell a carp’s splash from a frog’s jump.'
     },
     bonus: { test: { patience: 1 }, tension: 1 },
-    bonusText: { bg: '+1 на Търпение и +1 влакно', en: '+1 Patience tests, +1 tension' }
+    bonusText: { bg: '+1 на Търпение и +1 влакно', en: '+1 to Patience tests, +1 line tension' }
   },
   baitBook: {
     type: 'skill', rarity: 'rare', art: 'book',
@@ -138,7 +138,7 @@ export const CARDS = {
       en: 'Two old hands shook after 30 years of silence. You were there.'
     },
     bonus: { test: { luck: 1 }, compFight: 1 },
-    bonusText: { bg: '+1 Късмет тестове, +1 бой на маратона', en: '+1 Luck tests, +1 fight in the marathon' }
+    bonusText: { bg: '+1 на тестове за Късмет, +1 бой на маратона', en: '+1 to Luck tests, +1 fight in the marathon' }
   },
   truth: {
     type: 'mystery', rarity: 'epic', art: 'scaleWeigh',
@@ -168,7 +168,7 @@ export const CARDS = {
       en: 'A page from ’94 with altered weights – different ink, a stranger’s hand.'
     },
     bonus: { test: { patience: 1 } },
-    bonusText: { bg: '+1 на Търпение (детективски нюх)', en: '+1 Patience tests (a detective’s nose)' }
+    bonusText: { bg: '+1 на Търпение (детективски нюх)', en: '+1 to Patience tests (a detective’s nose)' }
   },
   nikiPromise: {
     type: 'evidence', rarity: 'epic', art: 'promise',
@@ -178,7 +178,7 @@ export const CARDS = {
       en: '“You saved my life. When the time comes, I’ll tell the truth.”'
     },
     bonus: { test: { luck: 1 } },
-    bonusText: { bg: 'Свидетел · +1 Късмет', en: 'Witness · +1 Luck' }
+    bonusText: { bg: 'Свидетел · +1 на тестове за Късмет', en: 'Witness · +1 to Luck tests' }
   },
   nikiMap: {
     type: 'skill', rarity: 'epic', art: 'depthMap',

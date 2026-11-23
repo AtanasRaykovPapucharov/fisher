@@ -142,6 +142,7 @@ import { FISH } from '@/data/fish'
 import { useGameStore, roll2 } from '@/stores/game'
 import { useProfileStore } from '@/stores/profile'
 import { confetti } from '@/composables/useFx'
+import { sound } from '@/composables/useSound'
 import { useTr } from '@/composables/useTr'
 import DicePair from './DicePair.vue'
 import StatTest from './StatTest.vue'
@@ -186,6 +187,7 @@ function startStrike () {
     if (strikeResult.value) return
     strikeState.value = 'dip'
     dipAt = performance.now()
+    sound('plop')
     profile.vibrate(40)
     later(() => { if (!strikeResult.value) resolveStrike('late') }, fish.legendary ? 650 : 900)
   }, delay)
@@ -204,6 +206,7 @@ function resolveStrike (kind) {
   if (kind === 'perfect') { stamina.value -= 2; profile.vibrate([20, 30, 20]) }
   if (kind === 'early' || kind === 'late') tension.value += 1
   strikeMsg.value = t(`fight.strike_${kind}`)
+  sound(kind === 'perfect' || kind === 'good' ? 'reel' : 'fail')
   later(() => { phase.value = 'fight' }, 1300)
 }
 
@@ -269,6 +272,7 @@ const lostText = computed(() => ({
 
 function reel () {
   rolling.value = true
+  sound('dice')
   const you = roll2()
   const fd = roll2()
   setTimeout(() => {
@@ -279,12 +283,14 @@ function reel () {
     if (youTotal > fishTotal) {
       stamina.value -= 2
       lastOutcome.value = 'win'
+      sound('reel')
     } else if (youTotal < fishTotal) {
       // the fish wins line, but tires itself pulling against the drag
       tension.value += 2
       stamina.value -= 1
       game.spendEnergy(1)
       profile.vibrate(25)
+      sound('drag')
       lastOutcome.value = 'lose'
     } else {
       stamina.value -= 1
@@ -300,6 +306,7 @@ function giveLine () {
   stamina.value = Math.min(fish.stamina, stamina.value + 1)
   lastRoll.value = null
   lastOutcome.value = 'give'
+  sound('drag')
   round.value++
   evaluate()
 }
@@ -327,11 +334,14 @@ function win () {
   game.consumeFightModifiers()
   phase.value = 'won'
   profile.vibrate([30, 30, 60])
+  sound('splash')
+  later(() => sound('success'), 350)
   if (fish.legendary || weight.value >= 10) later(() => confetti(fish.legendary ? 160 : 80), 250)
 }
 
 function lose (r) {
   reason.value = r
+  sound(r === 'snapped' ? 'snap' : r === 'escaped' ? 'splash' : 'fail')
   if (r === 'snapped') {
     shaking.value = true
     profile.vibrate([80, 50, 80])

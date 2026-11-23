@@ -36,6 +36,7 @@ import { ITEMS, SHOP } from '@/data/items'
 import { useGameStore } from '@/stores/game'
 import { useTr } from '@/composables/useTr'
 import TackleIcon from './TackleIcon.vue'
+import { sound } from '@/composables/useSound'
 
 const emit = defineEmits(['done'])
 const game = useGameStore()
@@ -44,7 +45,7 @@ const { tr, t } = useTr()
 const owned = id => game.state.items.includes(id)
 const canBuy = id => game.state.coins >= ITEMS[id].price
 function buy (id) {
-  game.buy(id)
+  if (game.buy(id)) sound('coin')
 }
 </script>
 

@@ -23,7 +23,7 @@ export const FISH = {
     latin: 'Perca fluviatilis',
     art: { len: 1, depth: 0.4, top: '#3f5f2f', mid: '#9db35a', belly: '#f1ecc8', fin: '#e2582d', pattern: 'stripes', spiky: true, eye: '#f2b40c' },
     desc: {
-      bg: 'Хищник с тъмни вертикални ивици и бодлива гръбна перка. Ловува на глутници – където хванеш един, има и други.',
+      bg: 'Хищник с тъмни вертикални ивици и бодлива гръбна перка. Ловува на ята – където хванеш един, има и други.',
       en: 'A striped predator with a spiky dorsal fin. Perch hunt in packs – where you catch one, there are more.'
     },
     bait: { bg: 'Червей, малки блесни, силикон', en: 'Worms, small spinners, soft plastics' },
@@ -63,7 +63,7 @@ export const FISH = {
       en: 'The king of freshwater – strong, clever and wary. Its first run feels like a train: the reel screams and your heart pounds in your ears.'
     },
     bait: { bg: 'Царевица, бойли, пелети, тесто', en: 'Corn, boilies, pellets, paste' },
-    when: { bg: 'Късна пролет до есен, зората и нощта', en: 'Late spring to autumn, dawn and night' }
+    when: { bg: 'От късна пролет до есен, по зазоряване и нощем', en: 'Late spring to autumn, dawn and night' }
   },
   mirror: {
     strength: 11, stamina: 9, weight: [5, 16], counts: true,
@@ -71,8 +71,8 @@ export const FISH = {
     latin: 'Cyprinus carpio (var.)',
     art: { len: 1.05, depth: 0.5, top: '#3d331c', mid: '#a7863f', belly: '#efd892', fin: '#6f4e24', pattern: 'mirror', barbels: true, eye: '#c59a3b' },
     desc: {
-      bg: 'Шаран с малко, но големи и неправилни люспи като огледалца. Всяка риба е уникална – рибарите ги разпознават по „подписа“ на люспите.',
-      en: 'A carp with few but large, irregular scales like little mirrors. Every fish is unique – anglers recognise them by their scale “signature”.'
+      bg: 'Шаран с малко на брой, но големи и неправилни люспи като огледалца. Всяка риба е уникална – рибарите ги разпознават по „подписа“ на люспите.',
+      en: 'A carp with few but large, irregular scales like little mirrors. Every fish is unique – anglers recognise each one by its scale “signature”.'
     },
     bait: { bg: 'Бойли, пелети, тигрови орехи', en: 'Boilies, pellets, tiger nuts' },
     when: { bg: 'Топлите месеци, нощем', en: 'Warm months, at night' }
@@ -132,7 +132,7 @@ export const FISH = {
     art: { len: 1.15, depth: 0.55, top: '#2c2410', mid: '#9a7630', belly: '#f3dc8e', fin: '#5b3d18', pattern: 'mirror', barbels: true, crown: true, eye: '#e7b640' },
     desc: {
       bg: 'Легендарен огледален шаран, за когото се говори от 30 години. На гърба му има белег като корона.',
-      en: 'A legendary mirror carp people have whispered about for 30 years. It carries a crown-shaped scar on its back.'
+      en: 'A legendary mirror carp people have whispered about for 30 years. He carries a crown-shaped scar on his back.'
     },
     bait: { bg: 'Тайна… и много търпение', en: 'A secret… and lots of patience' },
     when: { bg: 'Когато той реши', en: 'When he decides' }

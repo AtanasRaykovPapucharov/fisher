@@ -6,7 +6,7 @@
       <p class="page-intro">{{ t('newGame.intro') }}</p>
     </header>
 
-    <q-input v-model="name" outlined rounded :label="t('newGame.nameLabel')" maxlength="20" class="name-input field-surface">
+    <q-input v-model="name" outlined rounded counter :label="t('newGame.nameLabel')" maxlength="20" autocomplete="nickname" autocapitalize="words" enterkeyhint="done" class="name-input field-surface">
       <template #prepend><q-icon name="person" /></template>
     </q-input>
 
@@ -43,10 +43,13 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useGameStore, d6 } from '@/stores/game'
 import DicePair from '@/components/DicePair.vue'
+import { useProfileStore } from '@/stores/profile'
+import { sound } from '@/composables/useSound'
 
 const { t } = useI18n()
 const router = useRouter()
 const game = useGameStore()
+const profile = useProfileStore()
 
 const STATS = [
   { key: 'skill', icon: 'pan_tool' },
@@ -54,7 +57,7 @@ const STATS = [
   { key: 'luck', icon: 'star' },
   { key: 'energy', icon: 'bolt' }
 ]
-const name = ref(t('newGame.defaultName'))
+const name = ref(profile.p.name || t('newGame.defaultName'))
 const rolled = ref(null)
 const rolling = ref(false)
 const rerolls = ref(3)
@@ -62,6 +65,7 @@ const lastDice = ref([6, 6])
 
 function roll () {
   rolling.value = true
+  sound('dice')
   setTimeout(() => {
     const e1 = d6()
     const e2 = d6()

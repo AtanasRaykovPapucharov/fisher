@@ -18,6 +18,7 @@ import GameCard from './GameCard.vue'
 import { CARDS } from '@/data/cards'
 import { useProfileStore } from '@/stores/profile'
 import { confetti } from '@/composables/useFx'
+import { sound } from '@/composables/useSound'
 
 const game = useGameStore()
 const profile = useProfileStore()
@@ -31,6 +32,7 @@ function next () {
     const id = game.shiftReveal()
     if (id) {
       current.value = id
+      sound('card')
       open.value = true
       const r = CARDS[id]?.rarity
       profile.vibrate(r === 'legendary' ? [40, 40, 40, 40, 90] : 30)

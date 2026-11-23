@@ -2,7 +2,7 @@
    - navigations: network first, fall back to the cached app shell
    - hashed build assets (/assets/*): cache first (they never change)
    - everything else same-origin: stale-while-revalidate */
-const VERSION = 'ribarya-v2'
+const VERSION = 'ribarya-v3'
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/favicon.svg', '/icons/icon-192.png']
 
 self.addEventListener('install', (e) => {

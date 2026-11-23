@@ -8,8 +8,8 @@ export const RULES = [
     body: [
       L('Това не е обикновена книга. Историята е разделена на номерирани параграфи (§). В края на всеки параграф ти избираш какво да направиш – и така пишеш собствената си история.',
         'This isn’t an ordinary book. The story is split into numbered sections (§). At the end of each section you choose what to do – and so you write your own story.'),
-      L('Някои избори са заключени 🔒 – отключват се само ако имаш нужната карта, предмет или си направил нещо по-рано. Затова внимавай и събирай улики!',
-        'Some choices are locked 🔒 – they open only if you hold the right card or item, or did something earlier. So pay attention and collect clues!')
+      L('Някои избори са заключени 🔒 – отключват се само ако имаш нужната карта или предмет, или ако по-рано в историята е направен определен избор. Затова внимавай и събирай улики!',
+        'Some choices are locked 🔒 – they open only if you hold the right card or item, or made a certain choice earlier. So pay attention and collect clues!')
     ]
   },
   {
@@ -18,7 +18,7 @@ export const RULES = [
     body: [
       L('В началото хвърляш заровете и определяш четири качества: Сръчност (1 зар + 6), Търпение (1 зар + 6), Късмет (1 зар + 6) и Енергия (2 зара + 12).',
         'At the start you roll dice to set four abilities: Skill (1 die + 6), Patience (1 die + 6), Luck (1 die + 6) and Energy (2 dice + 12).'),
-      L('Качествата се променят по време на играта – растат, когато се учиш, и падат, когато си уморен или изплашен. Сръчност, Търпение и Късмет не могат да надхвърлят началната си стойност с повече от 3, а Енергията – никога над началната.',
+      L('Качествата се променят по време на играта – растат, когато се учиш, и падат при умора или страх. Сръчност, Търпение и Късмет не могат да надхвърлят началната си стойност с повече от 3, а Енергията – никога над началната.',
         'Abilities change during the game – they grow as you learn and drop when you’re tired or scared. Skill, Patience and Luck can’t rise more than 3 above their starting value, and Energy never above its starting value.')
     ],
     stats: true
@@ -79,7 +79,7 @@ export const RULES = [
     id: 'save', icon: 'save',
     title: L('Запазване', 'Saving'),
     body: [
-      L('Играта се запазва автоматично в браузъра ти. Затвори и се върни, когато искаш – ще продължиш от същия параграф.',
+      L('Играта се запазва автоматично в браузъра ти. Затвори я и се върни, когато поискаш – ще продължиш от същия параграф.',
         'The game saves automatically in your browser. Close it and come back whenever you like – you’ll continue from the same section.')
     ]
   },

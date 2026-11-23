@@ -18,16 +18,23 @@
             {{ t(n.label) }}
           </router-link>
         </nav>
+        <SoundControl />
         <ThemeToggle />
         <LangSwitch v-if="$q.screen.gt.xs" class="q-ml-xs" />
         <router-link to="/profile" class="hdr-avatar" :aria-label="t('nav.profile')">
-          <AvatarImg :id="profile.p.avatar" size="34px" />
+          <UserAvatar :size="34" />
         </router-link>
       </q-toolbar>
     </q-header>
 
     <q-drawer v-model="drawer" side="left" overlay behavior="mobile" :width="290" class="app-drawer">
       <div class="drawer-head">
+        <q-btn flat round dense icon="close" color="white" class="drawer-close" :aria-label="t('common.close')" @click="drawer = false" />
+        <router-link :to="profile.p.name ? '/profile' : '/profile?edit=name'" class="drawer-me" @click="drawer = false">
+          <UserAvatar :size="48" />
+          <span v-if="profile.p.name" class="dm-name">{{ profile.p.name }}</span>
+          <span v-else class="dm-add"><q-icon name="person_add" size="16px" /> {{ t('profile.addName') }}</span>
+        </router-link>
         <b>{{ t('app.short') }}</b>
         <small>{{ t('app.subtitle') }}</small>
         <LangSwitch class="q-mt-md self-start" />
@@ -51,7 +58,7 @@
     <q-footer v-if="$q.screen.lt.md" class="bottom-nav" bordered>
       <nav class="bn-inner" aria-label="tabs">
         <router-link v-for="n in TABS" :key="n.to" :to="n.to" class="bn-item" active-class="active">
-          <AvatarImg v-if="n.avatar" :id="profile.p.avatar" size="26px" class="bn-avatar" />
+          <UserAvatar v-if="n.avatar" :size="26" class="bn-avatar" />
           <q-icon v-else :name="n.icon" size="24px" />
           <span>{{ t(n.label) }}</span>
         </router-link>
@@ -68,7 +75,8 @@ import { useI18n } from 'vue-i18n'
 import LangSwitch from '@/components/LangSwitch.vue'
 import CardReveal from '@/components/CardReveal.vue'
 import ThemeToggle from '@/components/ThemeToggle.vue'
-import AvatarImg from '@/components/AvatarImg.vue'
+import SoundControl from '@/components/SoundControl.vue'
+import UserAvatar from '@/components/UserAvatar.vue'
 import { useProfileStore } from '@/stores/profile'
 
 const { t } = useI18n()
@@ -115,7 +123,12 @@ const TABS = [
   &:hover { color: #fff; background: rgba(255, 255, 255, .08); }
   &.active { color: var(--ink); background: var(--gold); }
 }
-.drawer-head { background: var(--ink); color: #fff; padding: 22px 18px; display: flex; flex-direction: column; b { font: 800 20px var(--font-ui); } small { color: var(--gold); font: 600 13px var(--font-ui); } }
+.drawer-close { position: absolute; top: calc(8px + env(safe-area-inset-top)); right: 8px; }
+.dm-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dm-add { display: inline-flex; align-items: center; gap: 6px; color: var(--gold); border: 1.5px dashed rgba(233, 180, 76, .7); border-radius: 999px; padding: 6px 12px; font-size: 14px; }
+.drawer-me { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 800 16px var(--font-ui); margin-bottom: 14px; padding-right: 40px; min-height: 48px;
+  img { box-shadow: 0 0 0 2px var(--gold); } }
+.drawer-head { position: relative; background: var(--ink); color: #fff; padding: calc(22px + env(safe-area-inset-top)) 18px 22px; display: flex; flex-direction: column; b { font: 800 20px var(--font-ui); } small { color: var(--gold); font: 600 13px var(--font-ui); } }
 .drawer-active { color: var(--teal); background: var(--surface-3); font-weight: 800; }
 .bottom-nav { background: var(--surface-2); color: var(--heading); padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid var(--border); }
 .bn-inner { display: grid; grid-template-columns: repeat(5, 1fr); }

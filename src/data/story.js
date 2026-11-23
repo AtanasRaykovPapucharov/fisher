@@ -72,7 +72,7 @@ export const STORY = {
     title: L('Дворът с лодката', 'The Yard with the Boat'),
     art: { time: 'day', parts: ['yard', 'boat', 'vito', 'hero'] },
     text: [
-      P('Чичо Вито е на седемдесет, с вечна каскет на главата и ръце като корени на върба. В двора му има обърната дървена лодка, която той стърже с шкурка от години.',
+      P('Чичо Вито е на седемдесет, с вечния си каскет на главата и ръце като корени на върба. В двора му има обърната дървена лодка, която той стърже с шкурка от години.',
         'Uncle Vito is seventy, with a cap that never leaves his head and hands like willow roots. In his yard lies an upturned wooden boat he has been sanding for years.'),
       P('„Еха, въдица! Значи вече си рибар“, смее се той. После погледът му пада върху месинговата кукичка в дланта ти. Смехът угасва. Шкурката пада в тревата.',
         '“Whoa, a rod! So you’re an angler now,” he laughs. Then his eyes fall on the brass hook in your palm. The laughter dies. The sandpaper drops into the grass.'),
@@ -109,7 +109,7 @@ export const STORY = {
       P('Разказваш му всичко. Вито взима кукичката, обръща я към светлината и прокарва палец по гравираните букви „Б.К.“',
         'You tell him everything. Vito takes the hook, turns it to the light and runs his thumb over the engraved letters “B.K.”'),
       P('„Две такива кукички изковахме с един човек, когато бяхме на твоите години. Една за него, една за мен. Мислех, че неговата отдавна е на дъното на язовира.“ Той замълчава дълго. „Някои истории не са за рожден ден.“',
-        '“Me and a fellow forged two hooks like this when we were your age. One for him, one for me. I thought his was long gone at the bottom of the reservoir.” He is silent for a long time. “Some stories aren’t for birthdays.”'),
+        '“A friend and I forged two hooks like this when we were your age. One for him, one for me. I thought his was long gone at the bottom of the reservoir.” He is silent for a long time. “Some stories aren’t for birthdays.”'),
       P('После се изправя и почти се усмихва: „Утре в пет сутринта. Язовир Тиха вода. Ако ще ловиш, ще ловиш както трябва. Избери си такъми.“',
         'Then he straightens up and almost smiles: “Tomorrow, five in the morning. Quiet Water reservoir. If you’re going to fish, you’ll fish properly. Choose your tackle.”')
     ],
@@ -169,7 +169,7 @@ export const STORY = {
     text: [
       P('Не издържаш. Изтегляш, хвърляш рязко… и макарата изплюва кълбо влакно, оплетено като брада на джудже.',
         'You can’t stand it. You reel in, cast hard… and the reel spits out a ball of line knotted like a dwarf’s beard.'),
-      P('Вито се смее така, че се плаши една чапла. После сяда до теб и търпеливо разплитате възела цели двадесет минути. „Видя ли? Рибата никъде не бяга. Само ние бързаме.“',
+      P('Вито се смее толкова силно, че една чапла отлита уплашена. После сяда до теб и търпеливо разплитате възела цели двадесет минути. „Видя ли? Рибата никъде не бяга. Само ние бързаме.“',
         'Vito laughs so hard a heron takes off. Then he sits beside you and you patiently untangle it for twenty whole minutes. “See? The fish aren’t going anywhere. Only we’re in a hurry.”'),
       P('Хвърляш отново – спокойно, като този път спираш влакното с пръст в края на полета. Плувката застава идеално.',
         'You cast again – calmly, feathering the line with your finger at the end of the cast. The float settles perfectly.')
@@ -185,9 +185,9 @@ export const STORY = {
     title: L('Първата риба', 'First Fish'),
     art: { time: 'day', parts: ['reeds', 'hero', 'vito', 'smallFish'] },
     text: [
-      P('Ивичест костур с огнено-червени перки пляска в дланта ти. Не е голям – колкото ръката ти. Но е твоят. ТВОЯТ първи.',
+      P('Ивичест костур с огнено-червени перки пляска в дланта ти. Не е голям – колкото дланта ти. Но е твой. ТВОЯТ първи.',
         'A striped perch with fiery red fins flaps in your palm. It’s not big – about the size of your hand. But it’s yours. YOUR first.'),
-      P('Вито прави снимка с телефона си, който държи като тухла. „Намокри си ръцете, преди да я пипаш. Слузта ѝ е бронята ѝ.“',
+      P('Вито прави снимка с телефона си, който държи като тухла. „Намокри си ръцете, преди да пипаш рибата. Слузта е нейната броня.“',
         'Vito takes a photo with his phone, which he holds like a brick. “Wet your hands before you touch it. Its slime is its armour.”'),
       P('Сега какво – пускаш ли го или го взимаш за котката на леля Роза?',
         'Now what – do you let it go, or take it home for Aunt Rosa’s cat?')
@@ -237,7 +237,7 @@ export const STORY = {
     title: L('Пейката на отсрещния бряг', 'The Bench on the Far Bank'),
     art: { time: 'day', parts: ['farBank', 'bench', 'badgeGlint'] },
     text: [
-      P('Докато стигнеш до отсрещния бряг, мъжът е изчезнал. На старата пейка има само отпечатъци от гумени ботуши и забравена метална чашка от термос с надраскани букви „Б.К.“',
+      P('Когато стигаш до отсрещния бряг, мъжът вече е изчезнал. На старата пейка има само отпечатъци от гумени ботуши и забравена метална чашка от термос с надраскани букви „Б.К.“',
         'By the time you reach the far bank, the man is gone. On the old bench there are only rubber-boot prints and a forgotten metal thermos cup with “B.K.” scratched on it.'),
       P('Под пейката проблясва нещо. Значка: „Маратон Тиха вода 1994 – Отбор Вито & Боби“. Някой е издраскал имената с нож, но още се четат.',
         'Something glints under the bench. A badge: “Quiet Water Marathon 1994 – Team Vito & Bobby”. Someone has scratched out the names with a knife, but you can still read them.')
@@ -357,7 +357,7 @@ export const STORY = {
     title: L('Сам срещу водата', 'Alone Against the Water'),
     art: { time: 'day', parts: ['yard', 'hero', 'bucket'] },
     text: [
-      P('Добре тогава. Ако трябва – сам. Гледаш видеа, четеш форуми, стоиш в двора и хвърляш към кофа, докато съседите започват да ти ръкопляскат.',
+      P('Добре тогава. Ако трябва – сам. Гледаш видеоклипове, четеш форуми, стоиш в двора и хвърляш към кофа, докато съседите започват да ти ръкопляскат.',
         'Fine then. Alone if you must. You watch videos, read forums and stand in the yard casting at a bucket until the neighbours start applauding.'),
       P('Понякога зад перденцето на Вито помръдва сянка. Гледа те. Тайно.',
         'Sometimes a shadow moves behind Vito’s curtain. He’s watching. Secretly.'),
@@ -371,8 +371,8 @@ export const STORY = {
     title: L('Светлините в полунощ', 'Lights at Midnight'),
     art: { time: 'night', parts: ['stars', 'moon', 'willow', 'lights', 'hero'] },
     text: [
-      P('Нощна сесия край Тиха вода. Звездите се оглеждат във водата, а щурците свирят. Около полунощ виждаш нещо странно: два бледи лъча фенерчета се движат над водата до старата върба. Без мотор. Само тихо плискане на гребла.',
-        'A night session at Quiet Water. Stars reflect on the water and crickets sing. Around midnight you see something strange: two pale torch beams moving over the water near the old willow. No engine. Just the soft dip of oars.'),
+      P('Нощна сесия край Тиха вода. Звездите се оглеждат във водата, а щурците свирят. Около полунощ виждаш нещо странно: два бледи лъча от фенерчета се движат над водата до старата върба. Без мотор. Само тихо плискане на гребла.',
+        'A night session at Quiet Water. Stars are reflected in the water and crickets sing. Around midnight you see something strange: two pale torch beams moving over the water near the old willow. No engine. Just the soft dip of oars.'),
       P('Вито спи в шезлонга си и хърка.', 'Vito is asleep in his chair, snoring.', { flag: 'vitoTrains' }),
       P('Тук си с баща си, който спи в колата.', 'You’re here with your dad, who’s asleep in the car.', { notFlag: 'vitoTrains' }),
       P('Какво правиш?', 'What do you do?')
@@ -423,7 +423,7 @@ export const STORY = {
     title: L('Свобода', 'Freedom'),
     art: { time: 'night', parts: ['stars', 'moon', 'boatWater', 'net', 'fishJump'] },
     text: [
-      P('С ножчето от рибарската кутия срязваш мрежата. Шаран след шаран се изплъзват в тъмното, а водата кипи от опашки. Чувството е невероятно.',
+      P('С ножчето от рибарската кутия срязваш мрежата. Шаран след шаран се изплъзва в тъмното, а водата кипи от опашки. Чувството е невероятно.',
         'With the knife from your tackle box you slash the net. Carp after carp slips into the dark, the water boiling with tails. The feeling is incredible.'),
       P('Тогава отнякъде се чува мотор. Към теб идва лодка с изгасени светлини!',
         'Then you hear an engine. A boat with its lights off is heading straight for you!')
@@ -474,8 +474,8 @@ export const STORY = {
     text: [
       P('Прожектор те заслепява. Двама мъже с червени шапки. По-едрият – огромен, с брада и златна верижка – се надвесва над лодката ти.',
         'A spotlight blinds you. Two men in red caps. The bigger one – enormous, bearded, with a gold chain – leans over your boat.'),
-      P('„Хлапе, знаеш ли кой съм аз? Гошо Голиата. Прибирай се. И не си пъхай носа в маратона.“ Бутва лодката ти с греблото и изчезват в мрака. Треперейки, гребеш към брега.',
-        '“Kid, do you know who I am? Gosho Goliath. Go home. And keep your nose out of the marathon.” He shoves your boat away with an oar and they vanish into the dark. Shaking, you row to the bank.')
+      P('„Хлапе, знаеш ли кой съм аз? Гошо Голиата. Прибирай се. И не си пъхай носа в маратона.“ Бутва лодката ти с греблото и двамата изчезват в мрака. Треперейки, гребеш към брега.',
+        '“Kid, do you know who I am? Gosho Goliath. Go home. And keep your nose out of the marathon.” He shoves your boat away with an oar and the two of them vanish into the dark. Shaking, you row to the bank.')
     ],
     onEnter: [{ energy: -2 }, { luck: -1 }, { flag: 'goliathKnows' }],
     choices: [
@@ -511,7 +511,7 @@ export const STORY = {
         'The bell above the door rings. In walks the man in the green coat. Up close he’s old and thin, with a white beard and the bluest eyes you’ve ever seen.'),
       P('„Ти си момчето с въдицата“, казва той. „Аз съм Борислав Каменов. Боби. Аз сложих плика.“ Кирчо изпуска кутия с кукички.',
         '“You’re the boy with the rod,” he says. “I’m Borislav Kamenov. Bobby. I put the envelope in.” Kircho drops a box of hooks.'),
-      P('„Кирчо ми каза, че родителите ти купуват въдица за детето от съседната къща на Вито. Мислех, че ако Вито види кукичката… може би ще си спомни.“ Гласът му трепва. „След маратона заминавам при дъщеря си в Канада. Завинаги. Искам да си оправя сметките с Тиха вода. И с Вито.“',
+      P('„Кирчо ми каза, че родителите ти купуват въдица за момчето от съседната на Вито къща. Мислех, че ако Вито види кукичката… може би ще си спомни.“ Гласът му трепва. „След маратона заминавам при дъщеря си в Канада. Завинаги. Искам да си оправя сметките с Тиха вода. И с Вито.“',
         '“Kircho told me your parents were buying a rod for the kid next door to Vito. I thought if Vito saw the hook… maybe he’d remember.” His voice wavers. “After the marathon I’m moving to my daughter’s in Canada. For good. I want to settle my accounts with Quiet Water. And with Vito.”'),
       P('Зад тезгяха Кирчо е пребледнял като платно.', 'Behind the counter, Kircho has gone white as a sheet.')
     ],
@@ -561,8 +561,8 @@ export const STORY = {
     title: L('Регистрация', 'Registration'),
     art: { time: 'day', parts: ['flags', 'tent', 'vito', 'hero', 'bobby'] },
     text: [
-      P('Брегът на Тиха вода е неузнаваем: знаменца, палатки, микрофон, мирис на кафе и кебапчета. Двадесет отбора. Отбор „Голиат“ пристига с бус, облепен с логото им. Гошо те поглежда и се ухилва.',
-        'The banks of Quiet Water are unrecognisable: bunting, tents, a microphone, the smell of coffee and grilled kebapche. Twenty teams. Team “Goliath” arrives in a van plastered with their logo. Gosho spots you and grins.'),
+      P('Брегът на Тиха вода е неузнаваем: знаменца, палатки, микрофон, мирис на кафе и кебапчета. Двадесет отбора. Отбор „Голиат“ пристига с бус, облепен с логото си. Гошо те поглежда и се ухилва.',
+        'The banks of Quiet Water are unrecognisable: bunting, tents, a microphone, the smell of coffee and grilled kebapche. Twenty teams. Team “Goliath” arrives in a van plastered with its logo. Gosho spots you and grins.'),
       P('Правилата: 100 часа. Броят се само шарани – обикновен, огледален и бял амур. Всяка риба се претегля пред съдия и се пуска. Дюшек – задължителен. Твоят съотборник е Вито. Боби ще е на брега като „секундант“.',
         'The rules: 100 hours. Only carp count – common, mirror and grass carp. Every fish is weighed in front of a judge and released. Unhooking mat – mandatory. Your teammate is Vito. Bobby will be on the bank as your “second”.'),
       P('Съдията проверява такъмите ви.', 'The judge checks your gear.')
@@ -582,7 +582,7 @@ export const STORY = {
     text: [
       P('Съдията разбърква картите със секторите. Всеки отбор тегли по една. От нея зависи всичко.',
         'The judge shuffles the peg cards. Each team draws one. Everything depends on it.'),
-      P('Боби ти намига и кимва към картата в джоба ти. На нея е отбелязан сектор 7 – Старата върба. Ако някой там спи Царят…',
+      P('Боби ти намига и кимва към картата в джоба ти. На нея е отбелязан сектор 7 – Старата върба. Ако Царят спи някъде, то е там…',
         'Bobby winks and nods at the map in your pocket. It marks peg 7 – the Old Willow. If the King sleeps anywhere…', { card: 'bottleMap' })
     ],
     steps: [
@@ -764,7 +764,7 @@ export const STORY = {
     ],
     onEnter: [{ luck: 1 }, { flag: 'kingLost' }],
     choices: [
-      { to: '43', label: L('Избърши очи. Маратонът не е свършил.', 'Wipe your eyes. The marathon isn’t over.') }
+      { to: '43', label: L('Избърши сълзите. Маратонът не е свършил.', 'Wipe your eyes. The marathon isn’t over.') }
     ]
   },
   43: {
@@ -784,7 +784,7 @@ export const STORY = {
     choices: [
       { to: '44', label: L('Посочи торбата в тръстиката на инспектор Стоянова', 'Point Inspector Stoyanova to the sack in the reeds'), if: { card: 'inspector' }, effects: [{ flag: 'goliathDQ' }] },
       { to: '44', label: L('Покажи на съдиите червената шапка и разкажи за мрежата', 'Show the judges the red cap and tell them about the net'), if: { card: 'goliathCap' }, effects: [{ flag: 'goliathDQ' }] },
-      { to: '44', label: L('Ники излиза пред микрофона и разказва истината', 'Niki steps up to the microphone and tells the truth'), if: { card: 'nikiPromise' }, effects: [{ flag: 'goliathDQ' }, { flag: 'nikiBrave' }] },
+      { to: '44', label: L('Дай знак на Ники – време е да каже истината', 'Give Niki a nod – it’s time for her to tell the truth'), if: { card: 'nikiPromise' }, effects: [{ flag: 'goliathDQ' }, { flag: 'nikiBrave' }] },
       { to: '44', label: L('Разкажи на съдиите какво видя в три през нощта', 'Tell the judges what you saw at three in the morning'), if: { card: 'swapPhoto' }, effects: [{ flag: 'goliathDQ' }] },
       { to: '44', label: L('Нямаш доказателства. Мълчи и чакай резултатите.', 'You have no proof. Stay quiet and wait for the results.') }
     ]
@@ -841,8 +841,8 @@ export const STORY = {
     title: L('Хижата на пазача', 'The Keeper’s Hut'),
     art: { time: 'day', parts: ['hut', 'keeper', 'hero'] },
     text: [
-      P('Над стената има килната дървена хижа с покрив от ламарина. Мислил си, че е изоставена, докато вратата не изскърцва и отвътре не излиза старец с бастун и бяло куче. Бай Сандо – пазачът на язовира. От 1971-ва.',
-        'Above the dam wall stands a crooked wooden hut with a tin roof. You thought it was abandoned, until the door creaks and an old man with a cane and a white dog steps out. Old Sando – the reservoir keeper. Since 1971.'),
+      P('Над стената има килната дървена хижа с покрив от ламарина. Мислиш, че е изоставена – докато вратата не изскърцва и отвътре не излиза старец с бастун и бяло куче. Бай Сандо – пазачът на язовира. От 1971-ва.',
+        'Above the dam wall stands a crooked wooden hut with a tin roof. You think it’s abandoned – until the door creaks and an old man with a cane and a white dog steps out. Old Sando – the reservoir keeper. Since 1971.'),
       P('Показваш му картата от бутилката. Той дълго мълчи, после изважда от един сандък дебела тетрадка с подпалени краища. „Кантарната книга от ’94. Аз записвах теглата.“ На страницата на отбор „Вито & Боби“ някой е задраскал цифрите и е написал нови – с друго мастило и чужд почерк. Последната риба е „удвоена“.',
         'You show him the map from the bottle. He is silent for a long time, then pulls a thick notebook with scorched edges from a chest. “The weigh-in book from ’94. I wrote the weights.” On the page for team “Vito & Bobby” someone has crossed out the numbers and written new ones – in different ink and a stranger’s hand. The last fish has been “doubled”.'),
       P('„И още нещо“, казва бай Сандо, докато те изпраща. „През 2002-ра видях Царя да скача под върбата. На устната му светеше нещо жълто. Метал. Като че ли някой вече го е закачвал.“',
@@ -878,7 +878,7 @@ export const STORY = {
     text: [
       P('Хващаш я за ръката точно преди следващата вълна. Издърпваш я в лодката, мокра, трепереща и бясна на себе си. На брега Вито я завива в якето си и пали огън, без да пита нищо.',
         'You grab her hand just before the next wave. You haul her into the boat – soaked, shivering and furious with herself. On the bank Vito wraps her in his jacket and lights a fire without asking a thing.'),
-      P('„Дядо ме прати да разпъна торба на острова“, казва тя накрая, с поглед в пламъците. „Пак ще го направи. Като през ’94. Тогава баща ми ми е разказал – той е бил на седем и е видял всичко.“',
+      P('„Дядо ме прати да разпъна торба на острова“, казва тя накрая, с поглед в пламъците. „Пак ще го направи. Като през ’94. Баща ми ми е разказвал – тогава е бил на седем и е видял всичко.“',
         '“Grandad sent me to set up a sack by the island,” she finally says, staring into the flames. “He’s going to do it again. Like in ’94. My dad told me – he was seven and saw everything.”'),
       P('Тя те поглежда право в очите. „Ти ми спаси живота. Когато дойде моментът, ще кажа истината. Обещавам.“',
         'She looks you straight in the eye. “You saved my life. When the time comes, I’ll tell the truth. I promise.”')

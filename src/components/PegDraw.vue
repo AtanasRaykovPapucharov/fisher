@@ -38,6 +38,7 @@ import { ref, computed } from 'vue'
 import { PEGS } from '@/data/fish'
 import { useGameStore } from '@/stores/game'
 import { useTr } from '@/composables/useTr'
+import { sound } from '@/composables/useSound'
 
 const emit = defineEmits(['done'])
 const game = useGameStore()
@@ -51,6 +52,7 @@ const result = computed(() => deck.value[picked.value])
 function pick (i) {
   picked.value = i
   game.setPeg(deck.value[i])
+  sound('flip')
 }
 function pickWillow () {
   pick(deck.value.indexOf('willow'))

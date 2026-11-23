@@ -93,6 +93,7 @@
 <script setup>
 import { ref, computed, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { ripple } from '@/composables/useFx'
+import { sound } from '@/composables/useSound'
 import { useProfileStore } from '@/stores/profile'
 import { useQuasar } from 'quasar'
 import { useGameStore } from '@/stores/game'
@@ -183,6 +184,7 @@ function notifyChanges (changes) {
 
 function go (to, effects = []) {
   const changes = game.enter(to, effects)
+  sound('page')
   notifyChanges(changes)
   nextTick(() => window.scrollTo({ top: 0, behavior: 'smooth' }))
 }
@@ -195,6 +197,7 @@ function choose (c, ev) {
   if (!c.ok) return
   if (ev?.clientX) ripple(ev.clientX, ev.clientY)
   profile.vibrate(10)
+  sound('tap')
   if (c.test) {
     pendingChoice.value = c
     testOpen.value = true

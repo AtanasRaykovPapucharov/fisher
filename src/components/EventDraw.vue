@@ -39,6 +39,7 @@ import { EVENTS } from '@/data/events'
 import { useGameStore } from '@/stores/game'
 import { useTr } from '@/composables/useTr'
 import ChangeChip from './ChangeChip.vue'
+import { sound } from '@/composables/useSound'
 
 const emit = defineEmits(['done'])
 const game = useGameStore()
@@ -48,6 +49,7 @@ const ev = computed(() => drawn.value && EVENTS[drawn.value.id])
 
 function draw () {
   drawn.value = game.drawEvent()
+  sound('flip')
 }
 </script>
 
