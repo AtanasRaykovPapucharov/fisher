@@ -7,9 +7,12 @@ export default defineBoot(({ store }) => {
   useProfileStore(store).apply()
 
   if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js').catch(() => { /* offline support is optional */ })
-    })
+    // под пътя на хъба (gamebookhub.com/theangler/) работникът е само за /theangler/, не за целия хъб
+    const base = import.meta.env.BASE_URL || '/'
+    const register = () => navigator.serviceWorker.register(`${base}sw.js`, { scope: base }).catch(() => { /* offline support is optional */ })
+    // boot-ът често се пуска СЛЕД 'load' – тогава регистрираме веднага (иначе работникът никога не се включваше)
+    if (document.readyState === 'complete') register()
+    else window.addEventListener('load', register)
   }
 
   // keep the PWA install prompt for the profile page
